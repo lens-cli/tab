@@ -25,7 +25,7 @@ vi.mock("../../../src/service-worker/registry", () => ({
     TEST_UNDEFINED: mockHandler,
     "page.inspect": mockHandler,
     "lens.indicator.heartbeat": mockHandler,
-    "open": mockHandler,
+    open: mockHandler,
   },
 }));
 

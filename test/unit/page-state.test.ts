@@ -21,7 +21,11 @@ type FakeElement = {
 type FakeDocument = {
   activeElement: FakeElement | null;
   defaultView: {
-    getComputedStyle: (element: FakeElement) => { display: string; visibility: string; opacity: string };
+    getComputedStyle: (element: FakeElement) => {
+      display: string;
+      visibility: string;
+      opacity: string;
+    };
   };
   location: { href: string };
   querySelectorAll: (selector: string) => FakeElement[];
@@ -130,7 +134,9 @@ describe("getInteractivePageState", () => {
     visibleContainer.children = [hiddenTemplate];
 
     expect(findVisibleTextMatch(visibleContainer as unknown as Element, "Saved")).toBeNull();
-    expect(findVisibleTextMatch(visibleContainer as unknown as Element, "Compose")).toBe(visibleContainer);
+    expect(findVisibleTextMatch(visibleContainer as unknown as Element, "Compose")).toBe(
+      visibleContainer,
+    );
   });
 
   it("wait-for-text observes visibility-related attribute changes", () => {

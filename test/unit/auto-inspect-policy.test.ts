@@ -20,7 +20,7 @@ describe("auto inspect policy", () => {
       autoInspectPolicy.formatAutoInspectContent({
         pageContent: "tree",
         text: "visible text",
-      })
+      }),
     ).toBe("tree\n\n--- Page Text ---\nvisible text");
   });
 
@@ -28,7 +28,7 @@ describe("auto inspect policy", () => {
     expect(
       autoInspectPolicy.formatAutoInspectContent({
         tree: "tree only",
-      })
+      }),
     ).toBe("tree only");
   });
 

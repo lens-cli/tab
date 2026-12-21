@@ -12,7 +12,7 @@ const { mockCdp } = vi.hoisted(() => ({
 vi.mock("../../../src/cdp", () => ({
   CDPController: class MockCDPController {
     constructor() {
-      return mockCdp;
+      Object.assign(this, mockCdp);
     }
   },
 }));

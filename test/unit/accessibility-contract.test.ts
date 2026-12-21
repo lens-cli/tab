@@ -23,7 +23,7 @@ describe("accessibility contract", () => {
         refId: "e7",
         includeText: false,
         forceFullSnapshot: true,
-      })
+      }),
     ).toEqual({
       filter: "all",
       depth: 5,

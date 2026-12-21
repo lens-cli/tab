@@ -1,6 +1,14 @@
 import { spawn, spawnSync } from "node:child_process";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { createServer } from "node:http";
-import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -19,21 +27,25 @@ function runFeedbackCommand({
   homeDir: string;
   env?: Record<string, string>;
 }) {
-  return spawnSync(process.execPath, [resolve(process.cwd(), "native/cli/index.cjs"), "feedback", ...args], {
-    cwd: process.cwd(),
-    input,
-    encoding: "utf8",
-    env: {
-      ...process.env,
-      LENS_FEEDBACK_API: "",
-      LENS_FEEDBACK_URL: "",
-      LENS_FEEDBACK_ENDPOINT: "",
-      LENS_FEEDBACK_TIMEOUT_MS: "1000",
-      HOME: homeDir,
-      USERPROFILE: homeDir,
-      ...env,
+  return spawnSync(
+    process.execPath,
+    [resolve(process.cwd(), "native/cli/index.cjs"), "feedback", ...args],
+    {
+      cwd: process.cwd(),
+      input,
+      encoding: "utf8",
+      env: {
+        ...process.env,
+        LENS_FEEDBACK_API: "",
+        LENS_FEEDBACK_URL: "",
+        LENS_FEEDBACK_ENDPOINT: "",
+        LENS_FEEDBACK_TIMEOUT_MS: "1000",
+        HOME: homeDir,
+        USERPROFILE: homeDir,
+        ...env,
+      },
     },
-  });
+  );
 }
 
 function runFeedbackCommandAsync({
@@ -47,42 +59,48 @@ function runFeedbackCommandAsync({
   homeDir: string;
   env?: Record<string, string>;
 }) {
-  return new Promise<{ status: number | null; stdout: string; stderr: string }>((resolvePromise, rejectPromise) => {
-  const child = spawn(process.execPath, [resolve(process.cwd(), "native/cli/index.cjs"), "feedback", ...args], {
-      cwd: process.cwd(),
-      env: {
-        ...process.env,
-        LENS_FEEDBACK_API: "",
-        LENS_FEEDBACK_URL: "",
-        LENS_FEEDBACK_ENDPOINT: "",
-        LENS_FEEDBACK_TIMEOUT_MS: "1000",
-        HOME: homeDir,
-        USERPROFILE: homeDir,
-        ...env,
-      },
-      stdio: "pipe",
-    });
+  return new Promise<{ status: number | null; stdout: string; stderr: string }>(
+    (resolvePromise, rejectPromise) => {
+      const child = spawn(
+        process.execPath,
+        [resolve(process.cwd(), "native/cli/index.cjs"), "feedback", ...args],
+        {
+          cwd: process.cwd(),
+          env: {
+            ...process.env,
+            LENS_FEEDBACK_API: "",
+            LENS_FEEDBACK_URL: "",
+            LENS_FEEDBACK_ENDPOINT: "",
+            LENS_FEEDBACK_TIMEOUT_MS: "1000",
+            HOME: homeDir,
+            USERPROFILE: homeDir,
+            ...env,
+          },
+          stdio: "pipe",
+        },
+      );
 
-    let stdout = "";
-    let stderr = "";
+      let stdout = "";
+      let stderr = "";
 
-    child.stdout.on("data", (chunk) => {
-      stdout += chunk.toString();
-    });
-    child.stderr.on("data", (chunk) => {
-      stderr += chunk.toString();
-    });
-    child.on("error", rejectPromise);
-    child.on("close", (status) => {
-      resolvePromise({ status, stdout, stderr });
-    });
+      child.stdout.on("data", (chunk) => {
+        stdout += chunk.toString();
+      });
+      child.stderr.on("data", (chunk) => {
+        stderr += chunk.toString();
+      });
+      child.on("error", rejectPromise);
+      child.on("close", (status) => {
+        resolvePromise({ status, stdout, stderr });
+      });
 
-    if (input !== undefined) {
-      child.stdin.end(input);
-    } else {
-      child.stdin.end();
-    }
-  });
+      if (input !== undefined) {
+        child.stdin.end(input);
+      } else {
+        child.stdin.end();
+      }
+    },
+  );
 }
 
 function getFeedbackPaths(homeDir: string) {
@@ -120,7 +138,7 @@ async function withFeedbackServer<T>(
   runTest: (serverInfo: {
     baseUrl: string;
     requests: Array<{ headers: Record<string, string | string[] | undefined>; body: any }>;
-  }) => Promise<T>
+  }) => Promise<T>,
 ) {
   const requests: Array<{ headers: Record<string, string | string[] | undefined>; body: any }> = [];
   const server = createServer((req, res) => {
@@ -141,14 +159,16 @@ async function withFeedbackServer<T>(
           body: JSON.parse(body),
         });
         res.writeHead(201, { "Content-Type": "application/json" });
-        res.end(JSON.stringify({
-          ok: true,
-          data: {
-            serverFeedbackId: "srv_test_feedback",
-            status: "received",
-            receivedAt: 1712059200000,
-          },
-        }));
+        res.end(
+          JSON.stringify({
+            ok: true,
+            data: {
+              serverFeedbackId: "srv_test_feedback",
+              status: "received",
+              receivedAt: 1712059200000,
+            },
+          }),
+        );
       });
       return;
     }
@@ -187,7 +207,9 @@ async function withFeedbackServer<T>(
 function readQueuedFeedback(homeDir: string) {
   const { outboxDir } = getFeedbackPaths(homeDir);
   const files = listJsonRecords(outboxDir);
-  expect(files).toHaveLength(1);
+  if (files.length !== 1) {
+    throw new Error(`Expected one queued feedback file, found ${files.length}`);
+  }
   return JSON.parse(readFileSync(join(outboxDir, files[0]), "utf8"));
 }
 
@@ -283,7 +305,7 @@ describe("feedback command", () => {
       const parsed = JSON.parse(jsonLog.stdout);
       expect(parsed).toHaveLength(2);
       expect(parsed.map((record: any) => record.id)).toEqual(
-        expect.arrayContaining([queuedRecord.id, "fb_sent_record"])
+        expect.arrayContaining([queuedRecord.id, "fb_sent_record"]),
       );
       expect(parsed.find((record: any) => record.id === queuedRecord.id)?.status).toBe("queued");
       expect(parsed.find((record: any) => record.id === "fb_sent_record")?.status).toBe("sent");

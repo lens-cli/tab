@@ -94,7 +94,9 @@ describe("input, page search, and tab reload command dispatch", () => {
 
     const chrome = (globalThis as any).chrome;
     chrome.tabs.query.mockResolvedValue([{ id: 9 }]);
-    await expect(handleMessage({ type: "lens.tabs.getCurrentId" }, {})).resolves.toEqual({ tabId: 9 });
+    await expect(handleMessage({ type: "lens.tabs.getCurrentId" }, {})).resolves.toEqual({
+      tabId: 9,
+    });
     await expect(handleMessage({ type: "lens.page.executeType", tabId: 9 }, {})).rejects.toThrow(
       "No text provided",
     );
@@ -125,10 +127,7 @@ describe("input, page search, and tab reload command dispatch", () => {
       return { result: { value: evaluations === 1 ? "loading" : "complete" } };
     });
 
-    const pending = handleMessage(
-      { type: "open", tabId: 9, url: "https://example.com/next" },
-      {},
-    );
+    const pending = handleMessage({ type: "open", tabId: 9, url: "https://example.com/next" }, {});
     await Promise.resolve();
     await Promise.resolve();
     const completedListener = chrome.webNavigation.onCompleted.addListener.mock.calls[0]?.[0];
@@ -142,12 +141,10 @@ describe("input, page search, and tab reload command dispatch", () => {
   });
 
   it("dispatches SEARCH_PAGE and preserves its missing-term error", async () => {
-    expect(handlerRegistry["search"]).toBeTypeOf("function");
+    expect(handlerRegistry.search).toBeTypeOf("function");
     const chrome = (globalThis as any).chrome;
     chrome.tabs.sendMessage.mockResolvedValue({ matches: [{ text: "needle" }] });
-    await expect(
-      handleMessage({ type: "search", tabId: 9, term: "needle" }, {}),
-    ).resolves.toEqual({
+    await expect(handleMessage({ type: "search", tabId: 9, term: "needle" }, {})).resolves.toEqual({
       matches: [{ text: "needle" }],
     });
     await expect(handleMessage({ type: "search", tabId: 9 }, {})).rejects.toThrow(

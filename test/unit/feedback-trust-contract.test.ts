@@ -1,6 +1,14 @@
 import { spawn, spawnSync } from "node:child_process";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { createServer } from "node:http";
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -42,36 +50,42 @@ function runLensCommandAsync({
   homeDir: string;
   env?: Record<string, string>;
 }) {
-  return new Promise<{ status: number | null; stdout: string; stderr: string }>((resolvePromise, rejectPromise) => {
-  const child = spawn(process.execPath, [resolve(process.cwd(), "native/cli/index.cjs"), ...args], {
-      cwd: process.cwd(),
-      env: {
-        ...process.env,
-        LENS_FEEDBACK_API: "",
-        LENS_FEEDBACK_URL: "",
-        LENS_FEEDBACK_ENDPOINT: "",
-        LENS_FEEDBACK_TIMEOUT_MS: "1000",
-        HOME: homeDir,
-        USERPROFILE: homeDir,
-        ...env,
-      },
-      stdio: "pipe",
-    });
+  return new Promise<{ status: number | null; stdout: string; stderr: string }>(
+    (resolvePromise, rejectPromise) => {
+      const child = spawn(
+        process.execPath,
+        [resolve(process.cwd(), "native/cli/index.cjs"), ...args],
+        {
+          cwd: process.cwd(),
+          env: {
+            ...process.env,
+            LENS_FEEDBACK_API: "",
+            LENS_FEEDBACK_URL: "",
+            LENS_FEEDBACK_ENDPOINT: "",
+            LENS_FEEDBACK_TIMEOUT_MS: "1000",
+            HOME: homeDir,
+            USERPROFILE: homeDir,
+            ...env,
+          },
+          stdio: "pipe",
+        },
+      );
 
-    let stdout = "";
-    let stderr = "";
+      let stdout = "";
+      let stderr = "";
 
-    child.stdout.on("data", (chunk) => {
-      stdout += chunk.toString();
-    });
-    child.stderr.on("data", (chunk) => {
-      stderr += chunk.toString();
-    });
-    child.on("error", rejectPromise);
-    child.on("close", (status) => {
-      resolvePromise({ status, stdout, stderr });
-    });
-  });
+      child.stdout.on("data", (chunk) => {
+        stdout += chunk.toString();
+      });
+      child.stderr.on("data", (chunk) => {
+        stderr += chunk.toString();
+      });
+      child.on("error", rejectPromise);
+      child.on("close", (status) => {
+        resolvePromise({ status, stdout, stderr });
+      });
+    },
+  );
 }
 
 function getFeedbackPaths(homeDir: string) {
@@ -181,12 +195,19 @@ describe("feedback trust contract", () => {
     try {
       const { clientPath, outboxDir, sentDir } = getFeedbackPaths(homeDir);
       mkdirSync(join(homeDir, ".lens", "feedback"), { recursive: true });
-      writeFileSync(clientPath, JSON.stringify({
-        clientId: "lens_invalid_client",
-        clientSecret: "invalid-secret",
-        createdAt: 1712059200000,
-        version: 1,
-      }, null, 2));
+      writeFileSync(
+        clientPath,
+        JSON.stringify(
+          {
+            clientId: "lens_invalid_client",
+            clientSecret: "invalid-secret",
+            createdAt: 1712059200000,
+            version: 1,
+          },
+          null,
+          2,
+        ),
+      );
 
       await withRejectingFeedbackServer(async ({ baseUrl }) => {
         const result = await runLensCommandAsync({

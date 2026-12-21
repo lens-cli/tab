@@ -49,7 +49,9 @@ describe("meta command module", () => {
       processRef: { exit: vi.fn() },
     });
 
-    expect(log).toHaveBeenCalledWith("No active profiles. Is Chrome running with the Lens extension?");
+    expect(log).toHaveBeenCalledWith(
+      "No active profiles. Is Chrome running with the Lens extension?",
+    );
   });
 
   it("does not claim --find without a query", async () => {
@@ -63,7 +65,6 @@ describe("meta command module", () => {
 
     expect(handled).toBe(false);
   });
-
 
   it("prints config path when requested", async () => {
     const log = vi.fn();

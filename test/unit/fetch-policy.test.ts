@@ -14,13 +14,29 @@ describe("fetch policy", () => {
   });
 
   it("matches exact URLs and wildcard patterns", () => {
-    expect(fetchPolicy.matchesUrlPattern("https://example.com/api/users", "https://example.com/api/users")).toBe(true);
-    expect(fetchPolicy.matchesUrlPattern("https://example.com/api/users", "https://example.com/api/*")).toBe(true);
-    expect(fetchPolicy.matchesUrlPattern("https://example.com/assets/app.js", "https://example.com/api/*")).toBe(false);
+    expect(
+      fetchPolicy.matchesUrlPattern(
+        "https://example.com/api/users",
+        "https://example.com/api/users",
+      ),
+    ).toBe(true);
+    expect(
+      fetchPolicy.matchesUrlPattern("https://example.com/api/users", "https://example.com/api/*"),
+    ).toBe(true);
+    expect(
+      fetchPolicy.matchesUrlPattern(
+        "https://example.com/assets/app.js",
+        "https://example.com/api/*",
+      ),
+    ).toBe(false);
   });
 
   it("supports single-character wildcards", () => {
-    expect(fetchPolicy.matchesUrlPattern("https://example.com/api/v1", "https://example.com/api/v?")).toBe(true);
-    expect(fetchPolicy.matchesUrlPattern("https://example.com/api/v12", "https://example.com/api/v?")).toBe(false);
+    expect(
+      fetchPolicy.matchesUrlPattern("https://example.com/api/v1", "https://example.com/api/v?"),
+    ).toBe(true);
+    expect(
+      fetchPolicy.matchesUrlPattern("https://example.com/api/v12", "https://example.com/api/v?"),
+    ).toBe(false);
   });
 });

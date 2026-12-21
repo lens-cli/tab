@@ -16,7 +16,7 @@ describe("bisect command module", () => {
   it("preserves usage failure when required flags are missing", () => {
     const error = vi.fn();
 
-    let thrown;
+    let thrown: unknown;
     try {
       bisectCommands.executeBisectCommand({
         args: ["https://example.com"],
@@ -40,19 +40,39 @@ describe("bisect command module", () => {
 
     const execSyncRef = vi.fn((command: string) => {
       commands.push(command);
-      if (command === "git stash --include-untracked") return "No local changes to save";
-      if (command === "git checkout good123 --quiet") return "";
-      if (command.startsWith("sleep ")) return "";
-      if (command === 'node native/cli/index.cjs open "https://example.com"') return "";
-      if (command.includes('screenshot --output')) return "";
-      if (command === "git bisect start bad999 good123 --quiet") return "";
-      if (command === "git rev-parse --short HEAD") return "abcdef12";
-      if (command === "git log -1 --pretty=%s") return "Regression commit";
-      if (command.includes('diff ') && command.includes('--threshold 0.01')) return "12.5% mismatch";
+      if (command === "git stash --include-untracked") {
+        return "No local changes to save";
+      }
+      if (command === "git checkout good123 --quiet") {
+        return "";
+      }
+      if (command.startsWith("sleep ")) {
+        return "";
+      }
+      if (command === 'node native/cli/index.cjs open "https://example.com"') {
+        return "";
+      }
+      if (command.includes("screenshot --output")) {
+        return "";
+      }
+      if (command === "git bisect start bad999 good123 --quiet") {
+        return "";
+      }
+      if (command === "git rev-parse --short HEAD") {
+        return "abcdef12";
+      }
+      if (command === "git log -1 --pretty=%s") {
+        return "Regression commit";
+      }
+      if (command.includes("diff ") && command.includes("--threshold 0.01")) {
+        return "12.5% mismatch";
+      }
       if (command === "git bisect bad") {
         return "1234567890abcdef1234567890abcdef12345678 is the first bad commit";
       }
-      if (command === "git bisect reset") return "";
+      if (command === "git bisect reset") {
+        return "";
+      }
       throw new Error(`Unexpected command: ${command}`);
     });
 
@@ -70,6 +90,8 @@ describe("bisect command module", () => {
     expect(handled).toBe(true);
     expect(commands).toContain('node native/cli/index.cjs open "https://example.com"');
     expect(commands.some((command) => command.includes("navigate"))).toBe(false);
-    expect(log.mock.calls.map(([line]) => line)).toContain("\n\x1b[31mFirst bad commit: 12345678\x1b[0m — Regression commit");
+    expect(log.mock.calls.map(([line]) => line)).toContain(
+      "\n\x1b[31mFirst bad commit: 12345678\x1b[0m — Regression commit",
+    );
   });
 });

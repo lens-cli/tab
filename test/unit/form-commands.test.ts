@@ -13,7 +13,10 @@ describe("form commands", () => {
     });
 
     it("maps dropdown.choose with selector to DROPDOWN_CHOOSE", () => {
-      const msg = helpers.mapToolToMessage("dropdown.choose", { selector: "#country-select", value: "USA" });
+      const msg = helpers.mapToolToMessage("dropdown.choose", {
+        selector: "#country-select",
+        value: "USA",
+      });
       expect(msg.type).toBe("dropdown.choose");
       expect(msg.target).toBe("#country-select");
       expect(msg.value).toBe("USA");
@@ -29,7 +32,11 @@ describe("form commands", () => {
     });
 
     it("supports --by value for matching option value", () => {
-      const msg = helpers.mapToolToMessage("dropdown.choose", { label: "Country", value: "us", by: "value" });
+      const msg = helpers.mapToolToMessage("dropdown.choose", {
+        label: "Country",
+        value: "us",
+        by: "value",
+      });
       expect(msg.by).toBe("value");
     });
 
@@ -58,11 +65,15 @@ describe("form commands", () => {
     });
 
     it("throws without target", () => {
-      expect(() => helpers.mapToolToMessage("dropdown.choose", { value: "USA" })).toThrow("label-or-selector argument required");
+      expect(() => helpers.mapToolToMessage("dropdown.choose", { value: "USA" })).toThrow(
+        "label-or-selector argument required",
+      );
     });
 
     it("throws without value", () => {
-      expect(() => helpers.mapToolToMessage("dropdown.choose", { label: "Country" })).toThrow("value argument required");
+      expect(() => helpers.mapToolToMessage("dropdown.choose", { label: "Country" })).toThrow(
+        "value argument required",
+      );
     });
   });
 
@@ -75,7 +86,10 @@ describe("form commands", () => {
     });
 
     it("maps form.fill with JSON array data", () => {
-      const data = [{ ref: "name", value: "John" }, { ref: "email", value: "john@example.com" }];
+      const data = [
+        { ref: "name", value: "John" },
+        { ref: "email", value: "john@example.com" },
+      ];
       const msg = helpers.mapToolToMessage("form.fill", { data: JSON.stringify(data) });
       expect(msg.type).toBe("form.fill");
       expect(msg.data).toEqual([
@@ -103,7 +117,9 @@ describe("form commands", () => {
     });
 
     it("throws on invalid JSON", () => {
-      expect(() => helpers.mapToolToMessage("form.fill", { data: "not-json" })).toThrow("invalid --data JSON");
+      expect(() => helpers.mapToolToMessage("form.fill", { data: "not-json" })).toThrow(
+        "invalid --data JSON",
+      );
     });
   });
 });

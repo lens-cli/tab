@@ -32,7 +32,9 @@ describe("runtime paths", () => {
   });
 
   it("keeps Unix pid files in the temp root for backwards compatibility", () => {
-    expect(runtimePaths.getHeadlessPidPath("linux")).toBe(path.join(os.tmpdir(), "lens-headless.pid"));
+    expect(runtimePaths.getHeadlessPidPath("linux")).toBe(
+      path.join(os.tmpdir(), "lens-headless.pid"),
+    );
   });
 });
 

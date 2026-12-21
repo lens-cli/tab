@@ -110,12 +110,12 @@ describe("headless command module", () => {
     socket.emit(
       "data",
       Buffer.from(
-        JSON.stringify({
+        `${JSON.stringify({
           pid: 4321,
           mode: "local",
           url: "https://example.com",
           viewport: { width: 1280, height: 720 },
-        }) + "\n",
+        })}\n`,
       ),
     );
 
