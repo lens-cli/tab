@@ -1,8 +1,8 @@
 # Lens
 
-Drive Chrome and other Chromium browsers from the shell: open pages, read them, act on them, and prove what happened.
+Give AI agents a real browser. Navigate sites, read pages, click elements, and capture proof.
 
-Lens connects an agent to a real browser. It can attach to the Chrome you're already signed into, so the agent sees your sessions, your extensions and your cookies, or it can launch a clean headless Chromium when there's no desktop. Lens works with Claude Code, Codex, Gemini CLI, Hermes, OpenCode, Aider, and other agent harnesses that can run local shell commands or CLI tools. Lens needs no SDK or separate service.
+Lens attaches to the Chrome you're already signed into, so the agent sees your sessions, your extensions and your cookies, or it launches a clean headless Chromium when there's no desktop. It works with Chrome and other Chromium browsers, and with Claude Code, Codex, Gemini CLI, Hermes, OpenCode, Aider, and other agent harnesses that can run local shell commands or CLI tools. Lens needs no SDK or separate service.
 
 ## Install
 
