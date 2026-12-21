@@ -1,6 +1,6 @@
 {
   "name": "@lens-cli/lens",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Give AI agents a real browser. Navigate sites, read pages, click elements, and capture proof.",
   "keywords": [
     "browser-automation",
