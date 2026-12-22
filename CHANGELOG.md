@@ -3,6 +3,13 @@
 Notable changes to Lens are recorded here.
 
 
+## [1.0.1] - 2026-12-22
+
+### Changed
+
+- Fixed the extension ID in `manifest.json` so every Lens Tab build shares one ID; `lens-tab install` now works without an ID. Custom IDs remain supported for forks.
+- Fixed the native-host lookup path for npm-global installs and renamed wrapper folders to `lens-tab`.
+
 ## [1.0.0] - 2026-12-22
 
 ### Changed

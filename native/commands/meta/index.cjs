@@ -114,6 +114,8 @@ function spawnHostAction(action, args, deps) {
   failSpawn(result, deps);
 }
 
+const DEFAULT_EXTENSION_ID = "jckppncfnbddblakloogelghnhfpjepc";
+
 async function executeMetaCommand({ command, args, ...overrides }) {
   const deps = dependencies(overrides);
   switch (command) {
@@ -144,18 +146,19 @@ async function executeMetaCommand({ command, args, ...overrides }) {
     case "uninstall": {
       const options = args.slice(1);
       const help = command === "install"
-        ? options.length === 0 || options[0] === "--help" || options[0] === "-h"
+        ? options[0] === "--help" || options[0] === "-h"
         : options.includes("--help") || options.includes("-h");
-      if (help || (command === "install" && options.length === 0)) {
+      if (help) {
         const usage = command === "install"
           ? `
-Usage: lens-tab install <extension-id> [options]
+Usage: lens-tab install [extension-id] [options]
 
 Install native messaging host for browser communication.
 
 Arguments:
   extension-id    Chrome extension ID (32 lowercase letters a-p)
-                  Find at chrome://extensions with Developer Mode enabled
+                  Optional; defaults to the standard Lens Tab ID.
+                  Pass only for a fork or custom build.
 
 Options:
   -b, --browser   Browser(s) to install for (default: chrome)
@@ -163,9 +166,10 @@ Options:
                   Multiple: --browser chrome,brave
 
 Examples:
-  lens-tab install hnfbepgmaoklhekckbpjnleifhahkcpl
-  lens-tab install hnfbepgmaoklhekckbpjnleifhahkcpl --browser brave
-  lens-tab install hnfbepgmaoklhekckbpjnleifhahkcpl --browser all
+  lens-tab install
+  lens-tab install --browser brave
+  lens-tab install --browser all
+  lens-tab install <extension-id> --browser brave
 `
           : `
 Usage: lens-tab uninstall [options]
@@ -185,7 +189,11 @@ Examples:
         deps.console.log(usage);
         return { exit: true };
       }
-      spawnHostAction(command, args, deps);
+      if (command === "install" && (options.length === 0 || options[0].startsWith("-"))) {
+        spawnHostAction(command, [args[0], DEFAULT_EXTENSION_ID, ...options], deps);
+      } else {
+        spawnHostAction(command, args, deps);
+      }
       return { exit: true };
     }
     case "config":

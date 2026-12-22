@@ -16,9 +16,9 @@ const BROWSERS = new Map(browserRows.map(([key, name, mac, linux, windows]) => [
 	[name, mac?.join('/'), linux?.join('/'), windows?.join('\\') ?? null],
 ]))
 const wrapperDirectory = () => ({
-	darwin: paths.join(system.homedir(), 'Library/Application Support/lens-cli'),
-	linux: paths.join(system.homedir(), '.local/share/lens-cli'),
-	win32: paths.join(process.env.LOCALAPPDATA || paths.join(system.homedir(), 'AppData/Local'), 'lens-cli'),
+	darwin: paths.join(system.homedir(), 'Library/Application Support/lens-tab'),
+	linux: paths.join(system.homedir(), '.local/share/lens-tab'),
+	win32: paths.join(process.env.LOCALAPPDATA || paths.join(system.homedir(), 'AppData/Local'), 'lens-tab'),
 })[process.platform] ?? null
 function deleteWindowsRegistration(browser) {
 	const key = `HKCU\\Software\\${BROWSERS.get(browser)[3]}\\NativeMessagingHosts\\${HOST_NAME}`

@@ -4,6 +4,7 @@ const paths = require('path')
 const system = require('os')
 const { execSync } = require('child_process')
 const HOST_NAME = 'lens.browser.host'
+const DEFAULT_EXTENSION_ID = 'jckppncfnbddblakloogelghnhfpjepc'
 const EXTENSION_ORIGIN = (id) => `chrome-extension://${id}/`
 const browserRows = [
 	['chrome', 'Google Chrome', ['Library', 'Application Support', 'Google', 'Chrome', 'NativeMessagingHosts'], ['.config', 'google-chrome', 'NativeMessagingHosts'], ['Google', 'Chrome']],
@@ -35,14 +36,14 @@ function locateNode() {
 }
 const locateGlobalPackageRoot = () => { try { return execSync('npm root -g', { encoding: 'utf8' }).trim() } catch { return null } }
 const wrapperDirectory = () => ({
-	darwin: paths.join(system.homedir(), 'Library/Application Support/lens-cli'),
-	linux: paths.join(system.homedir(), '.local/share/lens-cli'),
-	win32: paths.join(process.env.LOCALAPPDATA || paths.join(system.homedir(), 'AppData/Local'), 'lens-cli'),
+	darwin: paths.join(system.homedir(), 'Library/Application Support/lens-tab'),
+	linux: paths.join(system.homedir(), '.local/share/lens-tab'),
+	win32: paths.join(process.env.LOCALAPPDATA || paths.join(system.homedir(), 'AppData/Local'), 'lens-tab'),
 })[process.platform] ?? null
 const locateHostEntry = () => {
 	const globalRoot = locateGlobalPackageRoot()
 	return [
-		globalRoot && paths.join(globalRoot, 'lens-cli/native/host/index.cjs'),
+		globalRoot && paths.join(globalRoot, '@lens-cli/tab/native/host/index.cjs'),
 		paths.resolve(__dirname, '../native/host/index.cjs'),
 	].filter(Boolean).find((candidate) => filesystem.existsSync(candidate)) ?? null
 }
@@ -122,11 +123,12 @@ const showHelp = () => console.log([
 		"",
 		"Lens Tab Native Host Installer",
 		"",
-		"Usage: install-host.cjs <extension-id> [options]",
+		"Usage: lens-tab install [extension-id] [options]",
 		"",
 		"Arguments:",
 		"  extension-id    Chrome extension ID (32 lowercase letters a-p)",
-		"                  Find at chrome://extensions with Developer Mode enabled",
+		"                  Optional; defaults to the standard Lens Tab ID.",
+		"                  Pass only for a fork or custom build.",
 		"",
 		"Options:",
 		"  -b, --browser   Browser(s) to install for (default: chrome)",
@@ -134,9 +136,10 @@ const showHelp = () => console.log([
 		"                  Multiple: --browser chrome,brave",
 		"",
 		"Examples:",
-		"  node install-host.cjs abcdefghijklmnopabcdefghijklmnop",
-		"  node install-host.cjs abcdefghijklmnop --browser brave",
-		"  node install-host.cjs abcdefghijklmnop --browser all",
+		"  lens-tab install",
+		"  lens-tab install --browser brave",
+		"  lens-tab install --browser all",
+		"  lens-tab install <extension-id> --browser brave",
 		"",
 ].join('\n'))
 function requireSetup(value, message, detail) {
@@ -145,12 +148,9 @@ function requireSetup(value, message, detail) {
 	if (detail) console.error(detail)
 	process.exit(1)
 }
-	const { extensionId, browsers } = requestedBrowsers(process.argv.slice(2))
-	requireSetup(
-		extensionId,
-		'Extension ID required',
-		'Usage: install-host.cjs <extension-id> [--browser chrome|brave|edge|all]\n\nFind your extension ID at chrome://extensions (enable Developer Mode)',
-	)
+	const selection = requestedBrowsers(process.argv.slice(2))
+	const extensionId = selection.extensionId || DEFAULT_EXTENSION_ID
+	const { browsers } = selection
 	requireSetup(
 		/^[a-p]{32}$/.test(extensionId),
 		'Invalid extension ID format',

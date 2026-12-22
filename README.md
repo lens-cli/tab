@@ -18,11 +18,13 @@ The browser side is a Chrome extension included in the package.
 
 1. Open `chrome://extensions` and turn on Developer mode.
 2. Choose **Load unpacked** and pick the folder printed by `lens-tab extension-path`.
-3. Copy the extension ID Chrome assigns, then register the native host:
+3. Register the native host (no extension ID needed):
 
 ```bash
-lens-tab install <extension-id>
+lens-tab install
 ```
+
+Every Lens Tab build uses a fixed extension ID (`jckppncfnbddblakloogelghnhfpjepc`). If you load a fork or another build with a different ID, pass it: `lens-tab install <extension-id>`.
 
 4. Restart Chrome and confirm the connection:
 

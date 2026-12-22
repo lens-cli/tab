@@ -3,6 +3,7 @@
   "name": "Lens Tab",
   "version": "2.6.0",
   "description": "Browser automation by The Crux",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw343JIK9gelfvizjIjKAmLS7B+tRz9+xpUoNjpXDfsWLRaQU4I6qYMaT9soF0xc6h5dS5U5RcKyQWVu6ap5wIGGVjmtui30KmLB+T8lNHlfFw0/06nFzX1kh1RH5YC7ibzv2tGYvg45pxobw//sC9c7MvrpJgMpa8qgrl4N8VfjheVKCeClrTt+51lc8F6f2TQeX9ZkCkNJsvckAXf4egeXyFvdAC4xDF4FJx6Ts3x+Ik09ioRsEPJP1e7XDNhSF6IJ+gH3UySdhdWYP2BaxkVRdeKFM96eKKgnjhjiS1edf3R50PbGCcPC2HzyjtdPXN8WtJPb7m43c2l22wQhM6wIDAQAB",
   "options_page": "options/settings.html",
   "icons": {
     "16": "brand/mark-16.png",
