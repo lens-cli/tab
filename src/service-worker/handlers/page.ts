@@ -217,7 +217,7 @@ export const pageHandlers: ServiceWorkerHandlerMap = {
           });
           injectedTabs.add(tabId);
         } catch (fileErr) {
-          console.debug(`[Lens] File injection failed for tab ${tabId}:`, fileErr);
+          console.debug(`[Lens Tab] File injection failed for tab ${tabId}:`, fileErr);
 
           // Method 2: Try inline bootstrap via executeScript
           try {
@@ -240,7 +240,7 @@ export const pageHandlers: ServiceWorkerHandlerMap = {
             });
             injectedTabs.add(tabId);
           } catch (bootstrapErr) {
-            console.debug(`[Lens] Bootstrap injection failed for tab ${tabId}:`, bootstrapErr);
+            console.debug(`[Lens Tab] Bootstrap injection failed for tab ${tabId}:`, bootstrapErr);
           }
         }
       }
@@ -367,7 +367,7 @@ export const pageHandlers: ServiceWorkerHandlerMap = {
           });
           injectedTabs.add(tabId);
         } catch (fileErr) {
-          console.debug(`[Lens] File injection failed for tab ${tabId}:`, fileErr);
+          console.debug(`[Lens Tab] File injection failed for tab ${tabId}:`, fileErr);
 
           // Method 2: Try inline bootstrap via executeScript
           try {
@@ -390,7 +390,7 @@ export const pageHandlers: ServiceWorkerHandlerMap = {
             });
             injectedTabs.add(tabId);
           } catch (bootstrapErr) {
-            console.debug(`[Lens] Bootstrap injection failed for tab ${tabId}:`, bootstrapErr);
+            console.debug(`[Lens Tab] Bootstrap injection failed for tab ${tabId}:`, bootstrapErr);
             // Both injection methods failed - will fall through to CDP fallback
           }
         }
@@ -414,7 +414,7 @@ export const pageHandlers: ServiceWorkerHandlerMap = {
         }
       } catch (retryErr) {
         // Fallback: Use CDP to get basic page content (for restricted pages like chrome://, about:, etc.)
-        console.debug(`[Lens] Content script unavailable for tab ${tabId}, using CDP fallback`);
+        console.debug(`[Lens Tab] Content script unavailable for tab ${tabId}, using CDP fallback`);
         try {
           const cdpResult = await cdp.evaluateScript(tabId, `
             (() => {
@@ -502,7 +502,7 @@ export const pageHandlers: ServiceWorkerHandlerMap = {
             throw new Error('CDP returned no data');
           }
         } catch (cdpErr) {
-          console.error(`[Lens] CDP fallback failed for tab ${tabId}:`, cdpErr);
+          console.error(`[Lens Tab] CDP fallback failed for tab ${tabId}:`, cdpErr);
           return {
             error: `Content script not loaded and CDP fallback failed: ${(cdpErr as Error).message}. Try refreshing the page.`,
             pageContent: "",

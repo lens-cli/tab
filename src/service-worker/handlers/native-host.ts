@@ -6,7 +6,7 @@ export const nativeHostHandlers: ServiceWorkerHandlerMap = {
       const { sendToNativeHost } = await import("../../native/port");
       return await sendToNativeHost({ type: "lens.auth.get" });
     } catch {
-      return { auth: null, hint: "Native host not connected. Make sure Lens native host is installed." };
+      return { auth: null, hint: "Native host not connected. Make sure Lens Tab native host is installed." };
     }
   },
   "lens.nativeApi.requestFromExtension": async (message) => {

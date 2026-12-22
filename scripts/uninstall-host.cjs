@@ -77,7 +77,7 @@ function requestedRemoval(argumentsList) {
 }
 const showHelp = () => console.log([
 		"",
-		"Lens Native Host Uninstaller",
+		"Lens Tab Native Host Uninstaller",
 		"",
 		"Usage: uninstall-host.cjs [options]",
 		"",

@@ -64,7 +64,7 @@ function writeLauncher(directory, nodeBinary, hostEntry) {
 }
 const buildManifest = (launcher, extensionId) => ({
 	name: HOST_NAME,
-	description: 'Lens Native Host',
+	description: 'Lens Tab Native Host',
 	path: launcher,
 	type: 'stdio',
 	allowed_origins: [EXTENSION_ORIGIN(extensionId)],
@@ -120,7 +120,7 @@ function requestedBrowsers(argumentsList) {
 }
 const showHelp = () => console.log([
 		"",
-		"Lens Native Host Installer",
+		"Lens Tab Native Host Installer",
 		"",
 		"Usage: install-host.cjs <extension-id> [options]",
 		"",

@@ -50,7 +50,7 @@ describe("meta command module", () => {
     });
 
     expect(log).toHaveBeenCalledWith(
-      "No active profiles. Is Chrome running with the Lens extension?",
+      "No active profiles. Is Chrome running with the Lens Tab extension?",
     );
   });
 

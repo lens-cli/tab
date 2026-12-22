@@ -12,7 +12,7 @@ const BISECT_OPTIONS = [
   { name: "setup", default: undefined, description: "Command to prepare each revision" },
   { name: "selector", default: undefined, description: "Element selector to capture" },
   { name: "wait", default: "2000", description: "Delay between browser operations" },
-  { name: "profile", default: undefined, description: "Lens profile" },
+  { name: "profile", default: undefined, description: "Lens Tab profile" },
 ];
 
 class BisectExit extends Error {

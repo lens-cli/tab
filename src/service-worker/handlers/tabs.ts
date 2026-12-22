@@ -218,7 +218,7 @@ export const tabHandlers: ServiceWorkerHandlerMap = {
 
   "tab.group": async (message) => {
     const tabIds = [...(message.tabIds || [])];
-    const name = message.name || "Lens";
+    const name = message.name || "Lens Tab";
     const validColors = ["grey", "blue", "red", "yellow", "green", "pink", "purple", "cyan", "orange"];
     const color =
       typeof message.color === "string" && validColors.includes(message.color) ? message.color : "blue";

@@ -59,7 +59,7 @@ contains_text 'cookies topic' 'node cli/index.cjs --help-topic cookies' 'Cookie 
 section 'Canonical Names and Find'
 contains_text 'screenshot help' 'node cli/index.cjs screenshot --help' 'Capture screenshot'
 contains_text 'page inspect help' 'node cli/index.cjs page.inspect --help' 'accessibility tree'
-contains_text 'extension reload help' 'node cli/index.cjs extension.reload --help' 'Reload the Lens Chrome extension'
+contains_text 'extension reload help' 'node cli/index.cjs extension.reload --help' 'Reload the Lens Tab Chrome extension'
 contains_text 'find open' 'node cli/index.cjs --find open' 'open'
 contains_text 'js help' 'node cli/index.cjs js --help' 'Usage: lens-tab js <code>'
 contains_text 'headless start help' 'node cli/index.cjs headless.start --help' 'Start the local headless browser daemon'

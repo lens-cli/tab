@@ -6,7 +6,7 @@ import {
 } from "../shared";
 
 const AGENT_BLANK_PAGE =
-  'data:text/html,<html><head><title>Lens Agent</title></head><body style="font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;color:%23666"><div style="text-align:center"><h2>Agent Window</h2><p>Ready for automation</p></div></body></html>';
+  'data:text/html,<html><head><title>Lens Tab Agent</title></head><body style="font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;color:%23666"><div style="text-align:center"><h2>Agent Window</h2><p>Ready for automation</p></div></body></html>';
 
 type BrowserWindow = Awaited<ReturnType<typeof chrome.windows.getAll>>[number];
 

@@ -115,7 +115,7 @@ class HeadlessAccessibility {
   try {
     ${scriptSource}
   } catch(e) {
-    console.warn('[Lens] Content script injection warning:', e.message);
+    console.warn('[Lens Tab] Content script injection warning:', e.message);
   }
 
   // Expose a function to simulate sending messages to the content script

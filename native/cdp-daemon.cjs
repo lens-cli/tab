@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * cdp-daemon.cjs — CDP transport daemon for Lens CLI
+ * cdp-daemon.cjs — CDP transport daemon for Lens Tab
  *
  * Connects to an existing Chrome instance via CDP WebSocket
  * (launched with --remote-debugging-port=9222) and exposes
@@ -218,7 +218,7 @@ async function main() {
 
   const cdpUrl = args[cdpUrlIdx + 1];
 
-  log("=== Lens CDP Daemon Starting ===");
+  log("=== Lens Tab CDP Daemon Starting ===");
   log(`CDP URL: ${cdpUrl}`);
 
   // Discover WebSocket URL

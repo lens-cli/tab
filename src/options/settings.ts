@@ -5,7 +5,7 @@ const app = document.getElementById("app");
 if (app) {
   app.innerHTML = `
     <header>
-      <h1>Lens settings</h1>
+      <h1>Lens Tab settings</h1>
       <span class="muted">v${chrome.runtime.getManifest().version}</span>
     </header>
     <section>
@@ -21,7 +21,7 @@ if (app) {
         <input type="number" id="heartbeat-interval" min="${HEARTBEAT_MIN}" max="${HEARTBEAT_MAX}" />
         <span class="muted">seconds</span>
       </label>
-      <p class="muted">How often the indicator checks whether Lens is still running (${HEARTBEAT_MIN} to ${HEARTBEAT_MAX}).</p>
+      <p class="muted">How often the indicator checks whether Lens Tab is still running (${HEARTBEAT_MIN} to ${HEARTBEAT_MAX}).</p>
     </section>
   `;
   bindDebugMode();

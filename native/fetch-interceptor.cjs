@@ -59,7 +59,7 @@ function generateDirectoryListing(urlPath, entries) {
 ${parentLink}${rows}
     </tbody>
   </table>
-  <p style="color:#999;font-size:0.8em;margin-top:20px;">Served by Lens CLI</p>
+  <p style="color:#999;font-size:0.8em;margin-top:20px;">Served by Lens Tab</p>
 </body>
 </html>`;
 }
@@ -366,7 +366,7 @@ class FetchInterceptor {
 
   async _fulfillError(requestId, code, message, sendToCDP) {
     const html = `<!DOCTYPE html><html><head><title>${code}</title></head>` +
-      `<body><h1>${code}</h1><p>${message}</p><hr><p style="color:#999">Lens CLI</p></body></html>`;
+      `<body><h1>${code}</h1><p>${message}</p><hr><p style="color:#999">Lens Tab</p></body></html>`;
     await sendToCDP("Fetch.fulfillRequest", {
       requestId,
       responseCode: code,

@@ -88,7 +88,7 @@ export const emulationHandlers: ServiceWorkerHandlerMap = {
       device: deviceName,
       modes: device.modes,
       limitation: foldable
-        ? "CDP applies the catalog's default vertical mode; Lens does not switch foldable hinge/posture modes."
+        ? "CDP applies the catalog's default vertical mode; Lens Tab does not switch foldable hinge/posture modes."
         : undefined,
     };
   },

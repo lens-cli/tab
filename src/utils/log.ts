@@ -1,4 +1,4 @@
-const PREFIX = "[Lens]";
+const PREFIX = "[Lens Tab]";
 const PREVIEW_LIMIT = 200;
 const state: { enabled: boolean; ready: boolean; queued: unknown[][] } = {
   enabled: false,

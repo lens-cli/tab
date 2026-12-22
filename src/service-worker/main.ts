@@ -430,7 +430,7 @@ initNativeMessaging(async (message) => {
     if (!tab?.id && windowId && allowActiveTab) {
       const newTab = await chrome.tabs.create({
         windowId,
-        url: "data:text/html,<html><head><title>Lens</title></head><body></body></html>",
+        url: "data:text/html,<html><head><title>Lens Tab</title></head><body></body></html>",
         active: false, // Don't steal focus from user's current tab
       });
       if (!newTab.id) {

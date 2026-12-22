@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * headless-daemon.cjs — Headless browser daemon for Lens CLI
+ * headless-daemon.cjs — Headless browser daemon for Lens Tab
  *
  * Launches headless Chromium,
- * listens on the Lens headless IPC endpoint, and routes commands through
+ * listens on the Lens Tab headless IPC endpoint, and routes commands through
  * headless-commands.cjs instead of the Chrome extension.
  *
  * Usage:
@@ -371,7 +371,7 @@ async function main() {
     if (cv.width && cv.height) viewport = { width: cv.width, height: cv.height };
   }
 
-  log("=== Lens Headless Daemon Starting ===");
+  log("=== Lens Tab Headless Daemon Starting ===");
   log(`Viewport: ${viewport.width}x${viewport.height}`);
 
   let cdp;

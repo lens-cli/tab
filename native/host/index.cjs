@@ -94,7 +94,7 @@ function serveLocalResource(msg) {
 			return
 		}
 		if (!fs.existsSync(filePath)) {
-			const html = `<!DOCTYPE html><html><body><h1>404</h1><p>Not Found: ${relPath}</p><hr><p style="color:#999">Lens CLI</p></body></html>`
+			const html = `<!DOCTYPE html><html><body><h1>404</h1><p>Not Found: ${relPath}</p><hr><p style="color:#999">Lens Tab</p></body></html>`
 			sendExtensionFrame({
 				id,
 				responseCode: 404,
@@ -205,7 +205,7 @@ function renderDirectoryPage(urlPath, entries) {
 			return `<tr><td><a href="${href}">${display}</a></td><td>${size}</td></tr>`
 		})
 		.join('')
-	return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Index of ${urlPath}</title><style>body{font-family:-apple-system,sans-serif;max-width:900px;margin:40px auto;padding:0 20px}h1{font-size:1.2em;color:#333;border-bottom:1px solid #ddd;padding-bottom:8px}table{width:100%;border-collapse:collapse}td{padding:4px 12px}a{text-decoration:none;color:#2563eb}a:hover{text-decoration:underline}tr:hover{background:#f5f5f5}</style></head><body><h1>Index of ${urlPath}</h1><table><thead><tr><th>Name</th><th>Size</th></tr></thead><tbody>${parentLink}${rows}</tbody></table><p style="color:#999;font-size:0.8em;margin-top:20px">Served by Lens CLI</p></body></html>`
+	return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Index of ${urlPath}</title><style>body{font-family:-apple-system,sans-serif;max-width:900px;margin:40px auto;padding:0 20px}h1{font-size:1.2em;color:#333;border-bottom:1px solid #ddd;padding-bottom:8px}table{width:100%;border-collapse:collapse}td{padding:4px 12px}a{text-decoration:none;color:#2563eb}a:hover{text-decoration:underline}tr:hover{background:#f5f5f5}</style></head><body><h1>Index of ${urlPath}</h1><table><thead><tr><th>Name</th><th>Size</th></tr></thead><tbody>${parentLink}${rows}</tbody></table><p style="color:#999;font-size:0.8em;margin-top:20px">Served by Lens Tab</p></body></html>`
 }
 
 async function proxyHttpsRequest(msg, sendResponse) {
@@ -848,7 +848,7 @@ process.stdin.on('end', () => {
 			socket.write(
 				JSON.stringify({
 					type: 'lens.socket.extensionDisconnected',
-					message: 'Lens extension was reloaded. Restart your command.',
+					message: 'Lens Tab extension was reloaded. Restart your command.',
 				}) + '\n',
 			)
 			socket.end()

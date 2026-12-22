@@ -63,13 +63,13 @@ function runProfileList(deps) {
   try {
     const profiles = deps.listRegisteredProfiles();
     if (profiles.length === 0) {
-      deps.console.log("No active profiles. Is Chrome running with the Lens extension?");
+      deps.console.log("No active profiles. Is Chrome running with the Lens Tab extension?");
       return;
     }
 
     const defaultSlug = deps.loadConfig().defaultProfile;
     const currentSlug = deps.getCurrentProfile()?.slug;
-    deps.console.log("Active Lens profiles:\n");
+    deps.console.log("Active Lens Tab profiles:\n");
     for (const { slug } of profiles) {
       const labels = [];
       if (defaultSlug === slug) labels.push("default");

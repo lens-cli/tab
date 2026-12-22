@@ -69,7 +69,7 @@ function createStopControl(): HTMLDivElement {
     <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" style="margin-right: 12px; vertical-align: middle;">
       <path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Zm40-112v56a12,12,0,0,1-12,12H100a12,12,0,0,1-12-12V100a12,12,0,0,1,12-12h56A12,12,0,0,1,168,100Z"></path>${""}
     </svg>
-    <span style="vertical-align: middle;">Stop Lens</span>
+    <span style="vertical-align: middle;">Stop Lens Tab</span>
   ` + "";
   Object.assign(button.style, {
     position: "relative",
@@ -111,7 +111,7 @@ function createStaticNotice(): HTMLDivElement {
   container.id = indicatorIds.static;
   container.innerHTML += `
     <span style="width: 16px; height: 16px; margin-right: 8px; flex-shrink: 0; font-size: 16px; line-height: 1; display: inline-flex; align-items: center; justify-content: center;">🔍</span>
-    <span style="color: #141413; font-size: 14px;">Lens is active</span>
+    <span style="color: #141413; font-size: 14px;">Lens Tab is active</span>
     <div style="width: 0.5px; height: 32px; background: rgba(31, 30, 29, 0.15); margin: 0 8px;"></div>${""}
     <button id="${indicatorIds.chatButton}" style="display: inline-flex; align-items: center; justify-content: center; padding: 6px; background: transparent; border: none; cursor: pointer; width: 32px; height: 32px; border-radius: 8px; transition: background 0.2s;">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="#141413"><path d="M10 2.5C14.1421 2.5 17.5 5.85786 17.5 10C17.5 14.1421 14.1421 17.5 10 17.5H3C2.79779 17.5 2.61549 17.3782 2.53809 17.1914C2.4607 17.0046 2.50349 16.7895 2.64648 16.6465L4.35547 14.9365C3.20124 13.6175 2.5 11.8906 2.5 10C2.5 5.85786 5.85786 2.5 10 2.5Z"/></svg>

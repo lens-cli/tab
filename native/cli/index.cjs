@@ -1768,7 +1768,7 @@ if (streamMode && (tool === 'console' || tool === 'network')) {
 				)
 				console.error('Use: lens-tab profile.list')
 			} else {
-				console.error('Error: Socket not found. Is Chrome running with the Lens extension?')
+				console.error('Error: Socket not found. Is Chrome running with the Lens Tab extension?')
 			}
 		} else {
 			console.error('Error:', e.message)
@@ -1927,7 +1927,7 @@ socket.on('error', (err) => {
 			)
 			console.error('Use: lens-tab profile.list')
 		} else {
-			console.error('Error: Socket not found. Is Chrome running with the Lens extension?')
+			console.error('Error: Socket not found. Is Chrome running with the Lens Tab extension?')
 		}
 	} else if (err.code === 'ECONNREFUSED') {
 		if (isHeadlessMode) {
@@ -2208,7 +2208,7 @@ async function handleResponse(response) {
 			}
 		}
 	} else if (tool === 'extension.reload' && data?.reloading) {
-		console.log('Lens extension reloading')
+		console.log('Lens Tab extension reloading')
 	} else if (typeof data === 'string') {
 		console.log(data)
 	} else if (data?.success === true) {

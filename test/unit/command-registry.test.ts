@@ -27,7 +27,7 @@ describe("command registry", () => {
 
   it("documents the extension reload command", () => {
     expect(registry.getCommandMetadata("extension.reload")?.help.desc).toBe(
-      "Reload the Lens Chrome extension.",
+      "Reload the Lens Tab Chrome extension.",
     );
   });
 

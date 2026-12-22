@@ -148,7 +148,7 @@ function sendTool(tool, args = {}, options = {}) {
         try {
           response = JSON.parse(line);
         } catch {
-          finish(reject, new LensClientError("Invalid JSON response from the Lens host", "INVALID_RESPONSE", { line }));
+          finish(reject, new LensClientError("Invalid JSON response from the Lens Tab host", "INVALID_RESPONSE", { line }));
           return;
         }
 
@@ -176,7 +176,7 @@ function sendTool(tool, args = {}, options = {}) {
       if (error.code === "ENOENT") {
         finish(
           reject,
-          new LensClientError("Lens not connected. Is Chrome running with the Lens extension?", "NOT_CONNECTED", { cause: error }),
+          new LensClientError("Lens Tab not connected. Is Chrome running with the Lens Tab extension?", "NOT_CONNECTED", { cause: error }),
         );
         return;
       }
@@ -184,7 +184,7 @@ function sendTool(tool, args = {}, options = {}) {
     });
 
     socket.on("close", () => {
-      finish(reject, new LensClientError("The Lens host closed the connection before responding", "CONNECTION_CLOSED", { tool }));
+      finish(reject, new LensClientError("The Lens Tab host closed the connection before responding", "CONNECTION_CLOSED", { tool }));
     });
   });
 }
