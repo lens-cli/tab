@@ -150,7 +150,7 @@ describe("flow command module", () => {
       `Location: ${path.join(projectDir, "login.json")}`,
       "",
       "Run:",
-      '  lens flow login --email "..."',
+      '  lens-tab flow login --email "..."',
     ]);
   });
 });

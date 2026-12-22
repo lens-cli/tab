@@ -1,5 +1,5 @@
 /**
- * fetch-interceptor.cjs — CDP Fetch domain engine for lens serve + lens intercept
+ * fetch-interceptor.cjs — CDP Fetch domain engine for lens-tab serve + lens-tab intercept
  *
  * Uses Chrome DevTools Protocol Fetch domain to intercept HTTP requests
  * at the protocol level. Works in both headless (WebSocket CDP) and

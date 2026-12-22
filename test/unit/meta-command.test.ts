@@ -35,7 +35,7 @@ describe("meta command module", () => {
       processRef: { exit: vi.fn() },
     });
 
-    expect(log).toHaveBeenCalledWith("lens v9.9.9");
+    expect(log).toHaveBeenCalledWith("lens-tab v9.9.9");
   });
 
   it("prints profile.list empty-state output", async () => {

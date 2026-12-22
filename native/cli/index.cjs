@@ -87,7 +87,7 @@ function emitFrictionHint({
 	if (hadError) hint += 'If this was unexpected, '
 	else if (wasSlow) hint += 'That took a while. '
 	else if (isJsCommand) hint += 'JS fallback used. '
-	hint += `Send feedback: lens feedback --last "what happened"\n`
+	hint += `Send feedback: lens-tab feedback --last "what happened"\n`
 	stderrRef.write(hint)
 	lastReminderTime = now
 }
@@ -122,7 +122,7 @@ function locateProfileSocket(profileArg) {
 	}
 	const exact = getProfileEndpoint(profileArg)
 	if (!isWindows() && fs.existsSync(exact)) return exact
-	console.error(`Error: No socket found for profile "${profileArg}". Use: lens profile.list`)
+	console.error(`Error: No socket found for profile "${profileArg}". Use: lens-tab profile.list`)
 	process.exit(1)
 }
 SOCKET_PATH = locateProfileSocket()
@@ -312,21 +312,21 @@ const HELP_TOPICS = {
 			"Keep agent work separate from your browsing.",
 			"",
 			"Create a dedicated window:",
-			"  lens window.new \"https://example.com\"",
+			"  lens-tab window.new \"https://example.com\"",
 			"  # Returns: Window 123 (tab 456)",
 			"  # Use --window-id 123 to target this window",
 			"",
 			"All commands in that window:",
-			"  lens open \"https://other.com\" --window-id 123",
-			"  lens inspect --window-id 123",
-			"  lens click e5 --window-id 123",
-			"  lens capture --output /tmp/shot.png --window-id 123",
+			"  lens-tab open \"https://other.com\" --window-id 123",
+			"  lens-tab inspect --window-id 123",
+			"  lens-tab click e5 --window-id 123",
+			"  lens-tab capture --output /tmp/shot.png --window-id 123",
 			"",
 			"Manage windows:",
-			"  lens window.list              # List all windows",
-			"  lens window.list --tabs       # Include tab details  ",
-			"  lens window.focus 123         # Bring window to front",
-			"  lens window.close 123         # Close when done",
+			"  lens-tab window.list              # List all windows",
+			"  lens-tab window.list --tabs       # Include tab details  ",
+			"  lens-tab window.focus 123         # Bring window to front",
+			"  lens-tab window.close 123         # Close when done",
 			"",
 			"Tips:",
 			"  - Agent commands won't affect your active browser window",
@@ -428,9 +428,9 @@ const HELP_TOPICS = {
 
 const printQuickGuide = () => {
   console.log([
-			"lens v" + VERSION + " - Browser automation by The Crux",
+			"lens-tab v" + VERSION + " - Browser automation by The Crux",
 			'',
-			"Usage: lens <command> [args] [options]",
+			"Usage: lens-tab <command> [args] [options]",
 			'',
 			"Common Commands:",
 			"  open <url>         Go to URL",
@@ -446,29 +446,29 @@ const printQuickGuide = () => {
 			"  wait <seconds>     Wait N seconds",
 			'',
 			"Quick Examples:",
-			"  lens open \"https://example.com\"",
-			"  lens page.inspect",
-			"  lens click e5",
-			"  lens type \"hello\" --submit",
-			"  lens locate.role button --name \"Submit\" --action click",
-			"  lens page.inspect --depth 3 --compact",
-			"  lens emulate.device \"iPhone 16\"",
-			"  lens window.new \"https://example.com\" && lens --window-id 123 open \"https://other.com\"",
+			"  lens-tab open \"https://example.com\"",
+			"  lens-tab page.inspect",
+			"  lens-tab click e5",
+			"  lens-tab type \"hello\" --submit",
+			"  lens-tab locate.role button --name \"Submit\" --action click",
+			"  lens-tab page.inspect --depth 3 --compact",
+			"  lens-tab emulate.device \"iPhone 16\"",
+			"  lens-tab window.new \"https://example.com\" && lens-tab --window-id 123 open \"https://other.com\"",
 			'',
 			"More Help:",
-			"  lens --help-full           All commands",
-			"  lens --help-topic <topic>  Topic guide (refs, semantic, frames, devices...)",
-			"  lens <command> --help      Command details",
-			"  lens --find <query>        Search for commands",
-			"  lens --about <topic>       Learn about a topic",
+			"  lens-tab --help-full           All commands",
+			"  lens-tab --help-topic <topic>  Topic guide (refs, semantic, frames, devices...)",
+			"  lens-tab <command> --help      Command details",
+			"  lens-tab --find <query>        Search for commands",
+			"  lens-tab --about <topic>       Learn about a topic",
 			'',
 		].join('\n'));
 }
 const printCommandCatalog = () => {
   console.log([
-			"lens v" + VERSION + " - Browser automation by The Crux",
+			"lens-tab v" + VERSION + " - Browser automation by The Crux",
 			'',
-			"Usage: lens <command> [args] [options]",
+			"Usage: lens-tab <command> [args] [options]",
 			'',
 			'',
 		].join('\n'));
@@ -493,14 +493,14 @@ const printCommandCatalog = () => {
 			"Options:",
 			"  --tab-id <id>     Target specific tab",
 			"  --window-id <id>  Target specific window (isolate from your browsing)",
-			"  --profile <slug>  Target specific Chrome profile (see: lens profile.list)",
+			"  --profile <slug>  Target specific Chrome profile (see: lens-tab profile.list)",
 			"  --json            Output raw JSON",
 			"  --auto-capture    On error: capture screenshot + console to /tmp",
 			"  --soft-fail       On error: warn and exit 0 (for non-critical commands)",
 			'',
 			"Script Mode:",
-			"  lens --script <file>     Run workflow from JSON",
-			"  lens --script <file> --dry-run",
+			"  lens-tab --script <file>     Run workflow from JSON",
+			"  lens-tab --script <file> --dry-run",
 			'',
 		].join('\n'));
 }
@@ -533,7 +533,7 @@ const printCommandGroup = (groupName) => {
 		if (info.examples?.length) {
 			console.log('      Examples:')
 			for (const ex of info.examples) {
-				console.log(`        lens ${ex.cmd}`)
+				console.log(`        lens-tab ${ex.cmd}`)
 			}
 		}
 		console.log()
@@ -546,7 +546,7 @@ const printCommandDetails = (toolName) => {
 		const displayName = metadata.canonicalName
 		const argStr = info.args?.length ? `<${info.args.join('> <')}>` : ''
 		console.log(`\n${displayName} - ${info.desc}\n`)
-		console.log(`Usage: lens ${displayName} ${argStr}\n`)
+		console.log(`Usage: lens-tab ${displayName} ${argStr}\n`)
 		if (info.args?.length) {
 			console.log('Arguments:')
 			for (const arg of info.args) {
@@ -564,7 +564,7 @@ const printCommandDetails = (toolName) => {
 		if (info.examples?.length) {
 			console.log('Examples:')
 			for (const ex of info.examples) {
-				console.log(`  lens ${ex.cmd.padEnd(40)} ${ex.desc}`)
+				console.log(`  lens-tab ${ex.cmd.padEnd(40)} ${ex.desc}`)
 			}
 			console.log()
 		}
@@ -736,14 +736,14 @@ if (isBisectCommand(args[0])) {
 const FEEDBACK_COMMANDS = new Set(['log', 'show', 'retry', 'status'])
 const FEEDBACK_HTTP_TIMEOUT_MS = Number.parseInt(process.env.LENS_FEEDBACK_TIMEOUT_MS || '5000', 10)
 function printFeedbackUsage() {
-	console.error('Usage: lens feedback "Your feedback message"')
-	console.error('       lens feedback --stdin')
-	console.error('       lens feedback --last "Note about the last command"')
-	console.error('       lens feedback --stdin --last')
-	console.error('       lens feedback log [--json]')
-	console.error('       lens feedback show <id> [--json]')
-	console.error('       lens feedback retry [id] [--json]')
-	console.error('       lens feedback status [--json]')
+	console.error('Usage: lens-tab feedback "Your feedback message"')
+	console.error('       lens-tab feedback --stdin')
+	console.error('       lens-tab feedback --last "Note about the last command"')
+	console.error('       lens-tab feedback --stdin --last')
+	console.error('       lens-tab feedback log [--json]')
+	console.error('       lens-tab feedback show <id> [--json]')
+	console.error('       lens-tab feedback retry [id] [--json]')
+	console.error('       lens-tab feedback status [--json]')
 }
 function readFeedbackNoteFromStdin() {
 	if (process.stdin.isTTY === true) {
@@ -1518,7 +1518,7 @@ if (tool === 'diff') {
 	if (switches.dom) {
 		tool = 'dom-diff'
 		if (operands.length < 3) {
-			console.error('Usage: lens diff --dom <snapshot-a.json> <snapshot-b.json>')
+			console.error('Usage: lens-tab diff --dom <snapshot-a.json> <snapshot-b.json>')
 			process.exit(1)
 		}
 		commandPayload.pathA = path.resolve(operands[1])
@@ -1526,10 +1526,10 @@ if (tool === 'diff') {
 	} else {
 		if (operands.length < 3) {
 			console.error(
-				'Usage: lens diff <image-a> <image-b> [--output diff.png] [--threshold 0.1] [--mode pixel|ssim]',
+				'Usage: lens-tab diff <image-a> <image-b> [--output diff.png] [--threshold 0.1] [--mode pixel|ssim]',
 			)
-			console.error('       lens diff --raw <buffer-a.rgba> <buffer-b.rgba> --width W --height H')
-			console.error('       lens diff --dom <snapshot-a.json> <snapshot-b.json>')
+			console.error('       lens-tab diff --raw <buffer-a.rgba> <buffer-b.rgba> --width W --height H')
+			console.error('       lens-tab diff --dom <snapshot-a.json> <snapshot-b.json>')
 			process.exit(1)
 		}
 		commandPayload.pathA = path.resolve(operands[1])
@@ -1552,7 +1552,7 @@ if (tool === 'diff') {
 if (tool === 'bisect') {
 	if (!initialOperand) {
 		console.error(
-			"Usage: lens bisect <url> --good <commit> --bad <commit> [--threshold 5] [--setup 'npm run build']",
+			"Usage: lens-tab bisect <url> --good <commit> --bad <commit> [--threshold 5] [--setup 'npm run build']",
 		)
 		process.exit(1)
 	}
@@ -1564,7 +1564,7 @@ if (tool === 'select' && operands.length > 2) {
 	commandPayload.values = values.length === 1 ? values[0] : values
 } else if (tool === 'select' && operands.length === 2) {
 	console.error('Error: select requires at least one value')
-	console.error('Usage: lens select <selector> <value...>')
+	console.error('Usage: lens-tab select <selector> <value...>')
 	process.exit(1)
 }
 if (commandPayload.into && !commandPayload.selector) {
@@ -1766,7 +1766,7 @@ if (streamMode && (tool === 'console' || tool === 'network')) {
 				console.error(
 					`Error: Socket not found for profile (${SOCKET_PATH}). Is that Chrome profile open?`,
 				)
-				console.error('Use: lens profile.list')
+				console.error('Use: lens-tab profile.list')
 			} else {
 				console.error('Error: Socket not found. Is Chrome running with the Lens extension?')
 			}
@@ -1920,19 +1920,19 @@ socket.on('error', (err) => {
 	emitFrictionHint({ command: tool, exitCode: 1, durationMs, stderrRef: process.stderr })
 	if (err.code === 'ENOENT') {
 		if (isHeadlessMode) {
-			console.error('Error: Headless daemon not running. Start it with: lens headless.start')
+			console.error('Error: Headless daemon not running. Start it with: lens-tab headless.start')
 		} else if (SOCKET_PATH !== DEFAULT_SOCKET) {
 			console.error(
 				`Error: Socket not found for profile (${SOCKET_PATH}). Is that Chrome profile open?`,
 			)
-			console.error('Use: lens profile.list')
+			console.error('Use: lens-tab profile.list')
 		} else {
 			console.error('Error: Socket not found. Is Chrome running with the Lens extension?')
 		}
 	} else if (err.code === 'ECONNREFUSED') {
 		if (isHeadlessMode) {
 			console.error(
-				'Error: Headless daemon not responding. Try: lens headless.stop && lens headless.start',
+				'Error: Headless daemon not responding. Try: lens-tab headless.stop && lens-tab headless.start',
 			)
 		} else {
 			console.error('Error: Connection refused. Native host not running.')
@@ -2061,7 +2061,7 @@ async function handleResponse(response) {
 			if (tabs.length === 0) {
 				if (browserScope.windowId) {
 					console.log(
-						`No tabs in window ${browserScope.windowId}. Window may not exist - use 'lens window.list' to verify.`,
+						`No tabs in window ${browserScope.windowId}. Window may not exist - use 'lens-tab window.list' to verify.`,
 					)
 				} else {
 					console.log('No tabs found.')
@@ -2099,8 +2099,8 @@ async function handleResponse(response) {
 		for (const d of devices) {
 			console.log(`  ${d}`)
 		}
-		console.log('\nUsage: lens emulate.device "<device name>"')
-		console.log('Reset:  lens emulate.device "reset"')
+		console.log('\nUsage: lens-tab emulate.device "<device name>"')
+		console.log('Reset:  lens-tab emulate.device "reset"')
 	} else if (tool === 'js') {
 		if (data?.result !== undefined) {
 			const val = data.result.value ?? data.result
@@ -2190,7 +2190,7 @@ async function handleResponse(response) {
 		}
 	} else if (tool === 'window.list' && data?.windows) {
 		if (data.windows.length === 0) {
-			console.log("No windows. Use 'lens window.new' to create one.")
+			console.log("No windows. Use 'lens-tab window.new' to create one.")
 		} else {
 			for (const w of data.windows) {
 				const focused = w.focused ? ' [focused]' : ''

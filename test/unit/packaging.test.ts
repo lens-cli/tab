@@ -9,7 +9,7 @@ import { afterAll, describe, expect, it } from "vitest";
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
 function packAndExtract(): { workspace: string; packageDir: string } {
-  const workspace = fs.mkdtempSync(path.join(os.tmpdir(), "lens-pack-"));
+  const workspace = fs.mkdtempSync(path.join(os.tmpdir(), "tab-pack-"));
   const tarball = execFileSync("npm", ["pack", "--silent", "--pack-destination", workspace], {
     cwd: repoRoot,
     encoding: "utf8",
@@ -24,7 +24,7 @@ function packAndExtract(): { workspace: string; packageDir: string } {
 
   execFileSync("tar", ["-xzf", path.join(workspace, tarball), "-C", workspace]);
 
-  const packageDir = path.join(workspace, "node_modules", "@lens-cli", "lens");
+  const packageDir = path.join(workspace, "node_modules", "@lens-cli", "tab");
   fs.mkdirSync(path.dirname(packageDir), { recursive: true });
   fs.renameSync(path.join(workspace, "package"), packageDir);
 
@@ -53,8 +53,8 @@ describe("packaged exports", () => {
   });
 
   it("resolves the client from the package and from the subpath", () => {
-    const fromRoot = requireFromConsumer("@lens-cli/lens");
-    const fromSubpath = requireFromConsumer("@lens-cli/lens/client");
+    const fromRoot = requireFromConsumer("@lens-cli/tab");
+    const fromSubpath = requireFromConsumer("@lens-cli/tab/client");
 
     expect(typeof fromRoot.sendTool).toBe("function");
     expect(typeof fromRoot.resolveSocketPath).toBe("function");
@@ -62,7 +62,7 @@ describe("packaged exports", () => {
   });
 
   it("keeps internal modules private", () => {
-    expect(() => requireFromConsumer("@lens-cli/lens/native/figma/operations.cjs")).toThrowError(
+    expect(() => requireFromConsumer("@lens-cli/tab/native/figma/operations.cjs")).toThrowError(
       /is not defined by "exports"/,
     );
   });

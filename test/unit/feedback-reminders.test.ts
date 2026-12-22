@@ -134,7 +134,9 @@ describe("feedback reminder policy", () => {
 
       expect(result.status).toBe(1);
       expect(result.stderr).toContain("Error:");
-      expect(result.stderr).not.toContain('Send feedback: lens feedback --last "what happened"');
+      expect(result.stderr).not.toContain(
+        'Send feedback: lens-tab feedback --last "what happened"',
+      );
     } finally {
       rmSync(projectDir, { recursive: true, force: true });
       rmSync(homeDir, { recursive: true, force: true });
@@ -162,7 +164,7 @@ describe("feedback reminder policy", () => {
       });
 
       expect(result.status).toBe(1);
-      expect(result.stderr).toContain('Send feedback: lens feedback --last "what happened"');
+      expect(result.stderr).toContain('Send feedback: lens-tab feedback --last "what happened"');
     } finally {
       rmSync(projectDir, { recursive: true, force: true });
       rmSync(homeDir, { recursive: true, force: true });

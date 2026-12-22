@@ -47,7 +47,7 @@ function resolveSocketPath(options = {}) {
     const endpoint = getProfileEndpoint(profile, platform);
     if (!isWindows(platform) && exists(endpoint)) return endpoint;
     throw new LensClientError(
-      `No socket found for profile "${profile}". Use: lens profile.list`,
+      `No socket found for profile "${profile}". Use: lens-tab profile.list`,
       "PROFILE_NOT_FOUND",
       { profile },
     );

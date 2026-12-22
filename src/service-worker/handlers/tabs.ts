@@ -31,7 +31,7 @@ export const tabHandlers: ServiceWorkerHandlerMap = {
       activeTabId: state.activeTabId,
       ownedTabs,
       live,
-      recovery: live || state.lastTargetTabId === null ? null : `lens workspace.create ${name}`,
+      recovery: live || state.lastTargetTabId === null ? null : `lens-tab workspace.create ${name}`,
     };
   },
 

@@ -76,7 +76,7 @@ function runProfileList(deps) {
       if (currentSlug === slug) labels.push("current");
       deps.console.log(`  ${slug}${labels.length ? `  (${labels.join(", ")})` : ""}`);
     }
-    deps.console.log("\nUsage: lens --profile <slug> <command>");
+    deps.console.log("\nUsage: lens-tab --profile <slug> <command>");
   } catch (error) {
     deps.console.error(`Error: ${error.message}`);
     throw new MetaExit(1);
@@ -104,7 +104,7 @@ function runConfig(args, deps) {
     deps.console.log(JSON.stringify(config, null, 2));
   } else {
     deps.console.log("No config found");
-    deps.console.log("Create one with: lens config --init");
+    deps.console.log("Create one with: lens-tab config --init");
   }
 }
 
@@ -119,7 +119,7 @@ async function executeMetaCommand({ command, args, ...overrides }) {
   switch (command) {
     case "--version":
     case "-v":
-      deps.console.log(`lens v${deps.version}`);
+      deps.console.log(`lens-tab v${deps.version}`);
       return { exit: true };
     case "--list":
       deps.showAllTools();
@@ -149,7 +149,7 @@ async function executeMetaCommand({ command, args, ...overrides }) {
       if (help || (command === "install" && options.length === 0)) {
         const usage = command === "install"
           ? `
-Usage: lens install <extension-id> [options]
+Usage: lens-tab install <extension-id> [options]
 
 Install native messaging host for browser communication.
 
@@ -163,12 +163,12 @@ Options:
                   Multiple: --browser chrome,brave
 
 Examples:
-  lens install hnfbepgmaoklhekckbpjnleifhahkcpl
-  lens install hnfbepgmaoklhekckbpjnleifhahkcpl --browser brave
-  lens install hnfbepgmaoklhekckbpjnleifhahkcpl --browser all
+  lens-tab install hnfbepgmaoklhekckbpjnleifhahkcpl
+  lens-tab install hnfbepgmaoklhekckbpjnleifhahkcpl --browser brave
+  lens-tab install hnfbepgmaoklhekckbpjnleifhahkcpl --browser all
 `
           : `
-Usage: lens uninstall [options]
+Usage: lens-tab uninstall [options]
 
 Remove native messaging host configuration.
 
@@ -178,9 +178,9 @@ Options:
   -a, --all       Uninstall from all browsers and remove wrapper
 
 Examples:
-  lens uninstall
-  lens uninstall --browser brave
-  lens uninstall --all
+  lens-tab uninstall
+  lens-tab uninstall --browser brave
+  lens-tab uninstall --all
 `;
         deps.console.log(usage);
         return { exit: true };

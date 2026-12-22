@@ -326,8 +326,8 @@ export async function handleMessage(
     if (!tabId) {
       throw new Error(
         workspace === DEFAULT_WORKSPACE
-          ? "No agent tab is bound. Run `lens window.new` to create one, or pass --use-active-tab to drive your active tab."
-          : `Workspace "${workspace}" has no tab. Run \`lens workspace.use ${workspace}\` to bind one.`,
+          ? "No agent tab is bound. Run `lens-tab window.new` to create one, or pass --use-active-tab to drive your active tab."
+          : `Workspace "${workspace}" has no tab. Run \`lens-tab workspace.use ${workspace}\` to bind one.`,
       );
     }
   }
@@ -420,7 +420,7 @@ initNativeMessaging(async (message) => {
     try {
       await chrome.tabs.get(tabId);
     } catch {
-      throw new Error(`Invalid tab ID: ${tabId}. Use 'lens tab.list' to see available tabs.`);
+      throw new Error(`Invalid tab ID: ${tabId}. Use 'lens-tab tab.list' to see available tabs.`);
     }
   } else if (!tabId && needsTab) {
     let tab = await resolveImplicitTab(windowId, allowActiveTab, workspace);
@@ -465,8 +465,8 @@ initNativeMessaging(async (message) => {
     if (!tab?.id) {
       throw new Error(
         workspace === DEFAULT_WORKSPACE
-          ? "No agent tab is bound. Run `lens window.new` to create one, or pass --use-active-tab to drive your active tab."
-          : `Workspace "${workspace}" has no tab. Run \`lens workspace.create ${workspace}\` to create one.`,
+          ? "No agent tab is bound. Run `lens-tab window.new` to create one, or pass --use-active-tab to drive your active tab."
+          : `Workspace "${workspace}" has no tab. Run \`lens-tab workspace.create ${workspace}\` to create one.`,
       );
     }
 

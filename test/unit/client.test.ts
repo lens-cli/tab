@@ -44,7 +44,7 @@ const toolResponse = {
   result: { content: [{ type: "text", text: "ok" }] },
 };
 
-describe("lens client socket resolution", () => {
+describe("lens-tab client socket resolution", () => {
   const base = {
     readConfig: () => ({}),
     currentProfile: () => null,
@@ -158,7 +158,7 @@ describe("lens client socket resolution", () => {
   });
 });
 
-describe("lens client transport", () => {
+describe("lens-tab client transport", () => {
   it("sends the tool request envelope and resolves the raw response", async () => {
     const socket = new FakeSocket();
     const pending = sendTool(

@@ -14,12 +14,12 @@ function recordCommand(command, args, deps) {
 }
 
 function showStartUsage(deps) {
-  deps.console.error("Usage: lens cdp.start --cdp-url <ws://host:port/path|http://host:port>");
+  deps.console.error("Usage: lens-tab cdp.start --cdp-url <ws://host:port/path|http://host:port>");
   deps.console.error("");
   deps.console.error("Examples:");
-  deps.console.error("  lens cdp.start --cdp-url ws://localhost:9222/devtools/page/ABC123");
-  deps.console.error("  lens cdp.start --cdp-url http://localhost:9222  (auto-detects page)");
-  deps.console.error("  lens cdp.start --cdp-url http://192.168.1.100:9222  (remote Chrome)");
+  deps.console.error("  lens-tab cdp.start --cdp-url ws://localhost:9222/devtools/page/ABC123");
+  deps.console.error("  lens-tab cdp.start --cdp-url http://localhost:9222  (auto-detects page)");
+  deps.console.error("  lens-tab cdp.start --cdp-url http://192.168.1.100:9222  (remote Chrome)");
 }
 
 function runCdpCommand({ command, args, cdpSocket, cdpPidFile, cdpLogFile, daemonPath, ...overrides }) {

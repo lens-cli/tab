@@ -1,6 +1,6 @@
 {
-  "name": "@lens-cli/lens",
-  "version": "1.0.3",
+  "name": "@lens-cli/tab",
+  "version": "1.0.0",
   "description": "Give AI agents a real browser. Navigate sites, read pages, click elements, and capture proof.",
   "keywords": [
     "browser-automation",
@@ -18,9 +18,17 @@
   ],
   "author": "Isaac Ejeh",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lens-cli/tab.git"
+  },
+  "homepage": "https://lenscli.com/tab",
+  "bugs": {
+    "url": "https://github.com/lens-cli/tab/issues"
+  },
   "type": "module",
   "bin": {
-    "lens": "native/cli/index.cjs"
+    "lens-tab": "native/cli/index.cjs"
   },
   "exports": {
     ".": "./native/client.cjs",

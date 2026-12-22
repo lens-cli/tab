@@ -249,7 +249,7 @@ describe("feedback command", () => {
 
       expect(result.status).toBe(1);
       expect(result.stderr).toContain("Error: --stdin received empty input");
-      expect(result.stderr).toContain("lens feedback --stdin");
+      expect(result.stderr).toContain("lens-tab feedback --stdin");
     } finally {
       rmSync(homeDir, { recursive: true, force: true });
     }

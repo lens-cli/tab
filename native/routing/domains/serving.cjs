@@ -6,7 +6,7 @@ module.exports = {
     {
       if (!a.dir)
         throw new Error(
-          "directory argument required (e.g. lens serve ./my-project)",
+          "directory argument required (e.g. lens-tab serve ./my-project)",
         );
       const resolvedDir = require("path").resolve(a.dir);
       return {
@@ -40,7 +40,7 @@ module.exports = {
     {
       if (!a.pattern)
         throw new Error(
-          "URL pattern required (e.g. lens intercept \"https://api.example.com/*\" --response '{}')",
+          "URL pattern required (e.g. lens-tab intercept \"https://api.example.com/*\" --response '{}')",
         );
       const msg = { type: "lens.intercept.add", pattern: a.pattern, ...baseMsg };
       if (a.block) msg.block = true;

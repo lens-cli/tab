@@ -1,7 +1,7 @@
 /**
  * Feedback Recent Command Ring Buffer
  *
- * Maintains a rolling window of safe command summaries for `lens feedback --last`.
+ * Maintains a rolling window of safe command summaries for `lens-tab feedback --last`.
  * - Stores only allowlisted, non-sensitive fields
  * - Bounded by count (max 50) and age (max 7 days)
  * - Sensitive data (URLs, typed text, file contents, secrets) is excluded/redacted

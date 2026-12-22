@@ -131,7 +131,7 @@ function executeBisectCommand({ args, ...overrides }) {
   const deps = dependencies(overrides);
   const { bisectUrl, bisectOpts } = parseBisectArgs(args);
   if (!bisectUrl || !bisectOpts.good || !bisectOpts.bad) {
-    deps.console.error("Usage: lens bisect <url> --good <commit> --bad <commit> [--threshold 5] [--setup 'cmd'] [--selector '.css'] [--wait 2000]");
+    deps.console.error("Usage: lens-tab bisect <url> --good <commit> --bad <commit> [--threshold 5] [--setup 'cmd'] [--selector '.css'] [--wait 2000]");
     throw new BisectExit(1);
   }
 

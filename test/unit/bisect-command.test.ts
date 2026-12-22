@@ -30,7 +30,7 @@ describe("bisect command module", () => {
     expect(thrown).toMatchObject({ code: 1 });
 
     expect(error).toHaveBeenCalledWith(
-      "Usage: lens bisect <url> --good <commit> --bad <commit> [--threshold 5] [--setup 'cmd'] [--selector '.css'] [--wait 2000]",
+      "Usage: lens-tab bisect <url> --good <commit> --bad <commit> [--threshold 5] [--setup 'cmd'] [--selector '.css'] [--wait 2000]",
     );
   });
 

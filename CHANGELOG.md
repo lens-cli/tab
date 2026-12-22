@@ -2,6 +2,14 @@
 
 Notable changes to Lens are recorded here.
 
+
+## [1.0.0] - 2026-12-22
+
+### Changed
+
+- Renamed the package from `@lens-cli/lens` to `@lens-cli/tab` and the command from `lens` to `lens-tab`.
+- Moved the repository to `https://github.com/lens-cli/tab`.
+
 ## [1.0.1] - 2026-11-23
 
 ### Added

@@ -344,10 +344,10 @@ async function runFlow(args, deps) {
 
   if (!commandsInput && !fileInput && !actionsInput) {
     deps.consoleRef.error("Error: a commands string, a flow name, --file or --actions is required");
-    deps.consoleRef.error("Usage: lens flow 'open \"url\" | click e5'");
-    deps.consoleRef.error("       lens flow --file flow.json");
-    deps.consoleRef.error("       lens flow checkout --url value");
-    deps.consoleRef.error('       lens flow --actions \'[{"type":"click","ref":"e1"}]\'');
+    deps.consoleRef.error("Usage: lens-tab flow 'open \"url\" | click e5'");
+    deps.consoleRef.error("       lens-tab flow --file flow.json");
+    deps.consoleRef.error("       lens-tab flow checkout --url value");
+    deps.consoleRef.error('       lens-tab flow --actions \'[{"type":"click","ref":"e1"}]\'');
     throw new FlowExit(1);
   }
 
@@ -388,7 +388,7 @@ async function runFlow(args, deps) {
           for (const { path: dir } of getFlowDirs(deps)) {
             deps.consoleRef.error(`  ${dir}`);
           }
-          deps.consoleRef.error("\nRun 'lens flow.list' to see available workflows.");
+          deps.consoleRef.error("\nRun 'lens-tab flow.list' to see available workflows.");
           throw new FlowExit(1);
         }
       }
@@ -404,7 +404,7 @@ async function runFlow(args, deps) {
         deps.consoleRef.error("Error: Missing required arguments:");
         argErrors.forEach((error) => deps.consoleRef.error(`  ${error}`));
         printWorkflowArgs(workflow, deps.consoleRef);
-        deps.consoleRef.error(`\nRun 'lens flow.info ${workflowName}' for details.`);
+        deps.consoleRef.error(`\nRun 'lens-tab flow.info ${workflowName}' for details.`);
         throw new FlowExit(1);
       }
 
@@ -499,14 +499,14 @@ async function runFlowList(_args, deps) {
     deps.consoleRef.log("");
   }
 
-  deps.consoleRef.log("Run 'lens flow.info <name>' for details.");
+  deps.consoleRef.log("Run 'lens-tab flow.info <name>' for details.");
 }
 
 async function runFlowInfo(args, deps) {
   const name = args[0];
   if (!name) {
     deps.consoleRef.error("Error: workflow name required");
-    deps.consoleRef.error("Usage: lens flow.info <name>");
+    deps.consoleRef.error("Usage: lens-tab flow.info <name>");
     throw new FlowExit(1);
   }
 
@@ -544,7 +544,7 @@ async function runFlowInfo(args, deps) {
     .map(([name]) => `--${name} "..."`)
     .join(" ");
   deps.consoleRef.log("Run:");
-  deps.consoleRef.log(`  lens flow ${name}${argExample ? ` ${argExample}` : ""}`);
+  deps.consoleRef.log(`  lens-tab flow ${name}${argExample ? ` ${argExample}` : ""}`);
 }
 
 async function executeFlowCommand({ command, args, ...overrides }) {

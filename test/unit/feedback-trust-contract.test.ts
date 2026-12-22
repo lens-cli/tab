@@ -161,7 +161,7 @@ describe("feedback trust contract", () => {
       });
 
       expect(versionResult.status).toBe(0);
-      expect(versionResult.stdout).toContain("lens v");
+      expect(versionResult.stdout).toContain("lens-tab v");
 
       const { outboxDir, sentDir, recentPath, clientPath } = getFeedbackPaths(homeDir);
       expect(listJsonRecords(outboxDir)).toHaveLength(0);

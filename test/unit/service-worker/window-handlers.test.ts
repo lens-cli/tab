@@ -286,7 +286,7 @@ describe("window command handlers", () => {
       const info = await handleMessage({ type: "workspace.info", name: "info-stale" }, {});
 
       expect(info).toMatchObject({ workspace: "info-stale", live: false });
-      expect(info.recovery).toBe("lens workspace.create info-stale");
+      expect(info.recovery).toBe("lens-tab workspace.create info-stale");
     });
   });
 });
