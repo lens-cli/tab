@@ -3,6 +3,12 @@
 Notable changes to Lens are recorded here.
 
 
+## [1.0.2] - 2026-12-23
+
+### Changed
+
+- Manifest description now reads "Give AI agents a real browser."
+
 ## [1.0.1] - 2026-12-22
 
 ### Changed
