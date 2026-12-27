@@ -17,6 +17,14 @@ function dependencies(overrides = {}) {
   };
 }
 
+function writeHint(deps, message) {
+  try {
+    if (deps.process && deps.process.stderr && typeof deps.process.stderr.write === "function") {
+      deps.process.stderr.write(`${message}\n`);
+    }
+  } catch {}
+}
+
 function start({ name, socketPath, pidFile, logFile, daemonPath, daemonArgs, readyLines, deps }) {
   try {
     const pid = parseInt(deps.fs.readFileSync(pidFile, "utf8").trim(), 10);
@@ -25,6 +33,7 @@ function start({ name, socketPath, pidFile, logFile, daemonPath, daemonArgs, rea
         deps.process.kill(pid, 0);
         deps.console.log(`${name} daemon already running (PID ${pid})`);
         if (name === "CDP") deps.console.log(`Socket: ${socketPath}`);
+        writeHint(deps, "Next: use browser commands now, e.g. lens-tab open <url> / lens-tab page.inspect");
         deps.process.exit(0);
         return true;
       } catch {
@@ -49,16 +58,19 @@ function start({ name, socketPath, pidFile, logFile, daemonPath, daemonArgs, rea
       if (status.status !== "ready") return;
       for (const line of readyLines(status)) deps.console.log(line);
       if (typeof child.unref === "function") child.unref();
+      writeHint(deps, "Next: use browser commands now, e.g. lens-tab open <url> / lens-tab page.inspect");
       deps.process.exit(0);
     } catch {}
   });
   child.on("error", (error) => {
     deps.console.error(`Failed to start daemon: ${error.message}`);
+    writeHint(deps, `Next: retry lens-tab ${name.toLowerCase()}.start (or check ${logFile})`);
     deps.process.exit(1);
   });
   child.on("exit", (code) => {
     if (code !== 0 && code !== null) {
       deps.console.error(`Daemon exited with code ${code}. Check ${logFile}`);
+      writeHint(deps, `Next: check the log (${logFile}) and retry lens-tab ${name.toLowerCase()}.start`);
       deps.process.exit(1);
     }
   });
@@ -66,6 +78,7 @@ function start({ name, socketPath, pidFile, logFile, daemonPath, daemonArgs, rea
   const timeoutMs = 15000;
   deps.setTimeout(() => {
     deps.console.error(`Daemon start timed out (${timeoutMs / 1000}s). Check ${logFile}`);
+    writeHint(deps, `Next: check the log (${logFile}) and retry lens-tab ${name.toLowerCase()}.start`);
     try {
       child.kill();
     } catch {}
@@ -79,16 +92,20 @@ function stop({ name, displayName = name, pidFile, deps }) {
     const pid = parseInt(deps.fs.readFileSync(pidFile, "utf8").trim(), 10);
     deps.process.kill(pid, "SIGTERM");
     deps.console.log(`Stopped ${displayName} daemon (PID ${pid})`);
+    writeHint(deps, `Next: restart with lens-tab ${displayName.toLowerCase()}.start (or check status: lens-tab ${displayName.toLowerCase()}.status)`);
   } catch (error) {
     if (error.code === "ENOENT") {
       deps.console.log(`No ${displayName} daemon running`);
+      writeHint(deps, `Start it with: lens-tab ${displayName.toLowerCase()}.start`);
     } else if (error.code === "ESRCH") {
       deps.console.log("Daemon already stopped (stale PID file)");
       try {
         deps.fs.unlinkSync(pidFile);
       } catch {}
+      writeHint(deps, `Start it with: lens-tab ${displayName.toLowerCase()}.start`);
     } else {
       deps.console.error(`Error: ${error.message}`);
+      writeHint(deps, `Check status: lens-tab ${displayName.toLowerCase()}.status (then retry)`);
     }
   }
   deps.process.exit(0);
@@ -112,21 +129,25 @@ function status({ name, missingName = name, socketPath, pidFile, timeoutMs = 200
           try {
             for (const detail of statusLines(JSON.parse(line))) deps.console.log(detail);
           } catch {}
+          writeHint(deps, "Next: use browser commands now, e.g. lens-tab open <url> / lens-tab page.inspect");
           socket.end();
           deps.process.exit(0);
         }
       });
       socket.on("error", () => {
         deps.console.log(`${name} daemon running (PID ${pid}) but socket not responding`);
+        writeHint(deps, `Restart it: lens-tab ${name.toLowerCase()}.stop && lens-tab ${name.toLowerCase()}.start`);
         deps.process.exit(1);
       });
       deps.setTimeout(() => {
         deps.console.log(`${name} daemon running (PID ${pid})`);
+        writeHint(deps, "Next: use browser commands now, e.g. lens-tab open <url> / lens-tab page.inspect");
         socket.end();
         deps.process.exit(0);
       }, timeoutMs);
     } catch {
       deps.console.log("Daemon not running (stale PID file)");
+      writeHint(deps, `Start it with: lens-tab ${name.toLowerCase()}.start`);
       try {
         deps.fs.unlinkSync(pidFile);
       } catch {}
@@ -134,6 +155,7 @@ function status({ name, missingName = name, socketPath, pidFile, timeoutMs = 200
     }
   } catch {
     deps.console.log(`No ${missingName} daemon running`);
+    writeHint(deps, `Start it with: lens-tab ${name.toLowerCase()}.start`);
     deps.process.exit(1);
   }
 }

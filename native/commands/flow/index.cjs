@@ -102,6 +102,14 @@ function buildDependencies(overrides = {}) {
   };
 }
 
+function emitHint(deps, message) {
+  try {
+    if (deps.processRef && deps.processRef.stderr && typeof deps.processRef.stderr.write === "function") {
+      deps.processRef.stderr.write(`${message}\n`);
+    }
+  } catch {}
+}
+
 function getFlowDirs(overrides = {}) {
   const deps = buildDependencies(overrides);
   return [
@@ -447,12 +455,14 @@ async function runFlow(args, deps) {
     if (result.status !== "completed") {
       throw new FlowExit(1);
     }
+    emitHint(deps, "Next: verify with lens-tab screenshot (or inspect: lens-tab page.inspect)");
     return;
   }
 
   deps.consoleRef.log("");
   if (result.status === "completed") {
     deps.consoleRef.log(`Completed: ${result.completedSteps}/${result.totalSteps} steps (${result.totalMs}ms)`);
+    emitHint(deps, "Next: verify with lens-tab screenshot (or inspect: lens-tab page.inspect)");
     return;
   }
   if (result.status === "partial") {
@@ -513,6 +523,7 @@ async function runFlowInfo(args, deps) {
   const info = getFlowInfo(name, deps);
   if (info.error) {
     deps.consoleRef.error(`Error: ${info.error}`);
+    emitHint(deps, "See available workflows: lens-tab flow.list");
     throw new FlowExit(1);
   }
 
@@ -568,10 +579,12 @@ function runFlowCommand({ command, args, ...overrides }) {
   }).catch((error) => {
     const deps = buildDependencies(overrides);
     if (error instanceof FlowExit) {
+      emitHint(deps, "Next: lens-tab page.state (check the page) or lens-tab flow.info <name>");
       deps.processRef.exit(error.code);
       return;
     }
     deps.consoleRef.error(`Error: ${error.message}`);
+    emitHint(deps, "Next: lens-tab page.state (check the page) or lens-tab flow.list");
     deps.processRef.exit(1);
   });
 }

@@ -48,6 +48,14 @@ function recordInvocation(command, args, deps) {
   } catch {}
 }
 
+function emitHint(deps, message) {
+  try {
+    if (deps.process && deps.process.stderr && typeof deps.process.stderr.write === "function") {
+      deps.process.stderr.write(`${message}\n`);
+    }
+  } catch {}
+}
+
 function failSpawn(result, deps) {
   if (result.error) {
     deps.console.error(`Error: ${result.error.message}`);
@@ -64,6 +72,7 @@ function runProfileList(deps) {
     const profiles = deps.listRegisteredProfiles();
     if (profiles.length === 0) {
       deps.console.log("No active profiles. Is Chrome running with the Lens Tab extension?");
+      emitHint(deps, "Next: open Chrome with the Lens Tab extension, then rerun: lens-tab profile.list");
       return;
     }
 
@@ -93,6 +102,7 @@ function runConfig(args, deps) {
       throw new MetaExit(1);
     }
     deps.console.log(`Created: ${result.path}`);
+    emitHint(deps, "Next: edit the config file, then run: lens-tab profile.list");
     return;
   }
 
@@ -105,6 +115,7 @@ function runConfig(args, deps) {
   } else {
     deps.console.log("No config found");
     deps.console.log("Create one with: lens-tab config --init");
+    emitHint(deps, "Next: lens-tab config --init");
   }
 }
 
@@ -112,6 +123,7 @@ function spawnHostAction(action, args, deps) {
   const script = deps.path.resolve(__dirname, `../../../scripts/${action}-host.cjs`);
   const result = deps.spawn(deps.process.execPath, [script, ...args.slice(1)], { stdio: "inherit" });
   failSpawn(result, deps);
+  emitHint(deps, "Next: restart the browser, then run: lens-tab status");
 }
 
 const DEFAULT_EXTENSION_ID = "jckppncfnbddblakloogelghnhfpjepc";
@@ -215,6 +227,7 @@ function runMetaCommand({ command, args, ...overrides }) {
       return;
     }
     deps.console.error(`Error: ${error.message}`);
+    emitHint(deps, "Next: run lens-tab --help (or retry the command)");
     deps.process.exit(1);
   });
 }

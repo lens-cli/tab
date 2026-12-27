@@ -20,6 +20,7 @@ function showStartUsage(deps) {
   deps.console.error("  lens-tab cdp.start --cdp-url ws://localhost:9222/devtools/page/ABC123");
   deps.console.error("  lens-tab cdp.start --cdp-url http://localhost:9222  (auto-detects page)");
   deps.console.error("  lens-tab cdp.start --cdp-url http://192.168.1.100:9222  (remote Chrome)");
+  deps.console.error("Next: rerun lens-tab cdp.start --cdp-url <url> (or lens-tab cdp.status)");
 }
 
 function runCdpCommand({ command, args, cdpSocket, cdpPidFile, cdpLogFile, daemonPath, ...overrides }) {

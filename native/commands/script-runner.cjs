@@ -22,17 +22,27 @@ function isScriptRunnerInvocation(args) {
   return args.includes("--script");
 }
 
+function writeHint(deps, message) {
+  try {
+    if (deps.process && deps.process.stderr && typeof deps.process.stderr.write === "function") {
+      deps.process.stderr.write(`${message}\n`);
+    }
+  } catch {}
+}
+
 function loadScriptDefinition(args, deps) {
   const optionIndex = args.indexOf("--script");
   const scriptPath = args[optionIndex + 1];
 
   if (!scriptPath || scriptPath.startsWith("--")) {
     deps.consoleRef.error("Error: --script requires a file path");
+    writeHint(deps, "Usage: lens-tab --script <steps.json>");
     deps.processRef.exit(1);
     return null;
   }
   if (!deps.fsRef.existsSync(scriptPath)) {
     deps.consoleRef.error(`Error: Script file not found: ${scriptPath}`);
+    writeHint(deps, "Next: check the path and rerun: lens-tab --script <steps.json>");
     deps.processRef.exit(1);
     return null;
   }
@@ -42,11 +52,13 @@ function loadScriptDefinition(args, deps) {
     script = JSON.parse(deps.fsRef.readFileSync(scriptPath, "utf8"));
   } catch (error) {
     deps.consoleRef.error(`Error: Failed to parse script: ${error.message}`);
+    writeHint(deps, "Next: fix the JSON and rerun: lens-tab --script <steps.json>");
     deps.processRef.exit(1);
     return null;
   }
   if (!script.steps || !Array.isArray(script.steps)) {
     deps.consoleRef.error("Error: Script must have a 'steps' array");
+    writeHint(deps, "Next: add a top-level \"steps\" array to the script and rerun");
     deps.processRef.exit(1);
     return null;
   }
@@ -184,6 +196,13 @@ async function executeScriptRunner({ args, socketPath, ...overrides }) {
   deps.console.log(dryRun
     ? `Summary: ${skipped} steps would run`
     : `Summary: ${passed} passed, ${failed} failed, ${total} total`);
+  if (dryRun) {
+    writeHint(deps, "Next: rerun without --dry-run to execute the script");
+  } else if (failed > 0) {
+    writeHint(deps, "Next: fix the failed step and rerun, or inspect the page: lens-tab page.state");
+  } else {
+    writeHint(deps, "Next: verify the result: lens-tab screenshot (or lens-tab page.inspect)");
+  }
   deps.process.exit(failed > 0 ? 1 : 0);
   return true;
 }

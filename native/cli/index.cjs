@@ -587,6 +587,7 @@ const printCommandDetails = (toolName) => {
 		return
 	}
 	console.error(`Unknown command: ${toolName}`)
+	process.stderr.write('Next: lens-tab --help (list all commands)\n')
 	process.exit(1)
 }
 const searchCommandCatalog = (query) => {
@@ -1290,6 +1291,7 @@ async function runFeedbackCommand(feedbackArgs) {
 		})
 	} catch (err) {
 		console.error(`Error: Failed to queue feedback: ${err.message}`)
+		writeHint(process.stderr, 'Retry the feedback command or check the outbox: lens-tab feedback status')
 		return 1
 	}
 	const deliveryResult = await deliverFeedbackRecord(record)
@@ -1308,6 +1310,7 @@ async function runFeedbackCommand(feedbackArgs) {
 		} else {
 			console.log(`Feedback sent: ${record.id}`)
 		}
+		writeHint(process.stderr, 'Next: continue with your task (e.g. lens-tab page.state)')
 		return 0
 	}
 	const stats = getStats()
@@ -1328,6 +1331,7 @@ async function runFeedbackCommand(feedbackArgs) {
 		const suffix = deliveryResult.error ? ` (${deliveryResult.error})` : ''
 		console.log(`Feedback queued: ${record.id} (outbox: ${stats.outboxCount} pending)${suffix}`)
 	}
+	writeHint(process.stderr, 'Feedback queued for delivery. Check with: lens-tab feedback status (retry: lens-tab feedback retry)')
 	return 0
 }
 if (args[0] === 'feedback') {
@@ -1335,10 +1339,12 @@ if (args[0] === 'feedback') {
 		.then((exitCode) => process.exit(exitCode))
 		.catch((err) => {
 			console.error(`Error: ${err.message}`)
+			writeHint(process.stderr, 'Retry the feedback command or check the outbox: lens-tab feedback status')
 			process.exit(1)
 		})
 	return;
 }
+
 const flagsWithoutValues = [
 	'auto-capture',
 	'cdp',
@@ -1421,10 +1427,12 @@ let tool = operands[0]
 let initialOperand = operands[1]
 if (!tool) {
 	console.error('Error: No command specified')
+	console.error('Run: lens-tab --help (or lens-tab --list for all commands)')
 	process.exit(1)
 }
 if (REMOVED_AI_COMMANDS.has(tool)) {
 	console.error(`Error: Unknown command: ${tool}`)
+	console.error('Run: lens-tab --help (list all commands)')
 	process.exit(1)
 }
 
@@ -1943,6 +1951,10 @@ socket.on('error', (err) => {
 	} else {
 		console.error('Error:', err.message)
 	}
+	const connectionMessage = err.code === 'ENOENT'
+		? (isHeadlessMode ? 'headless daemon not running' : 'socket not found')
+		: err.code === 'ECONNREFUSED' ? 'connection refused' : err.message
+	writeHint(process.stderr, errorHint(tool, connectionMessage))
 	process.exit(1)
 })
 socket.on('close', () => {
@@ -2154,6 +2166,7 @@ async function handleResponse(response) {
 		console.log('')
 		console.log(`Summary: ${summary.pass} passed, ${summary.fail} failed, ${summary.total} total`)
 		if (summary.fail > 0) {
+			writeHint(process.stderr, successHint(tool, data, commandPayload))
 			socket.end()
 			process.exit(1)
 		}

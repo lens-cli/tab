@@ -27,6 +27,14 @@ function isBisectCommand(command) {
   return command === "bisect";
 }
 
+function writeHint(deps, message) {
+  try {
+    if (deps.process && deps.process.stderr && typeof deps.process.stderr.write === "function") {
+      deps.process.stderr.write(`${message}\n`);
+    }
+  } catch {}
+}
+
 function dependencies(overrides = {}) {
   return {
     exec: overrides.execSyncRef || execSync,
@@ -132,6 +140,7 @@ function executeBisectCommand({ args, ...overrides }) {
   const { bisectUrl, bisectOpts } = parseBisectArgs(args);
   if (!bisectUrl || !bisectOpts.good || !bisectOpts.bad) {
     deps.console.error("Usage: lens-tab bisect <url> --good <commit> --bad <commit> [--threshold 5] [--setup 'cmd'] [--selector '.css'] [--wait 2000]");
+    writeHint(deps, "Next: rerun with a URL and both --good and --bad commits (or lens-tab --help)");
     throw new BisectExit(1);
   }
 
@@ -189,8 +198,10 @@ function executeBisectCommand({ args, ...overrides }) {
       deps.console.log(`\n\x1b[31mFirst bad commit: ${result.commit}\x1b[0m — ${result.message}`);
       deps.console.log(`Found in ${result.steps} steps`);
       deps.console.log(`Screenshots: ${tmpDir}`);
+      writeHint(deps, `Next: open the screenshots in ${tmpDir} or verify with: lens-tab open ${bisectUrl}`);
     } else {
       deps.console.log("\nBisect completed — no regression found within threshold.");
+      writeHint(deps, "Next: widen --threshold or verify manually with: lens-tab screenshot");
     }
     return true;
   } catch (error) {
@@ -198,6 +209,7 @@ function executeBisectCommand({ args, ...overrides }) {
       run("git bisect reset", { allowFail: true });
     } catch {}
     deps.console.error(`Bisect error: ${error.message}`);
+    writeHint(deps, "Next: check the repo state and retry; run: lens-tab --help");
     throw new BisectExit(1);
   }
 }
@@ -209,10 +221,12 @@ function runBisectCommand({ args, ...overrides }) {
   } catch (error) {
     const deps = dependencies(overrides);
     if (error instanceof BisectExit) {
+      writeHint(deps, "Next: check the usage above and retry; run: lens-tab --help");
       deps.process.exit(error.code);
       return;
     }
     deps.console.error(`Error: ${error.message}`);
+    writeHint(deps, "Next: check the command options and retry; run: lens-tab --help");
     deps.process.exit(1);
   }
 }
