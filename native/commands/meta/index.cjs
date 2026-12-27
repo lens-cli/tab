@@ -123,7 +123,7 @@ function spawnHostAction(action, args, deps) {
   const script = deps.path.resolve(__dirname, `../../../scripts/${action}-host.cjs`);
   const result = deps.spawn(deps.process.execPath, [script, ...args.slice(1)], { stdio: "inherit" });
   failSpawn(result, deps);
-  emitHint(deps, "Next: restart the browser, then run: lens-tab status");
+  emitHint(deps, "Next: restart the browser, then run: lens-tab profile.list (or start with: lens-tab open <url>)");
 }
 
 const DEFAULT_EXTENSION_ID = "jckppncfnbddblakloogelghnhfpjepc";

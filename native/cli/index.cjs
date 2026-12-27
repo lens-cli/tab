@@ -1520,6 +1520,7 @@ if (tool === 'js' && commandPayload.file) {
 		delete commandPayload.file
 	} catch (e) {
 		console.error(`Error: Failed to read file: ${e.message}`)
+		console.error('Next: check the path and retry: lens-tab js --file <path>')
 		process.exit(1)
 	}
 }
@@ -1528,6 +1529,7 @@ if (tool === 'diff') {
 		tool = 'dom-diff'
 		if (operands.length < 3) {
 			console.error('Usage: lens-tab diff --dom <snapshot-a.json> <snapshot-b.json>')
+			console.error('Next: lens-tab diff --dom <snapshot-a.json> <snapshot-b.json>')
 			process.exit(1)
 		}
 		commandPayload.pathA = path.resolve(operands[1])
@@ -1539,6 +1541,7 @@ if (tool === 'diff') {
 			)
 			console.error('       lens-tab diff --raw <buffer-a.rgba> <buffer-b.rgba> --width W --height H')
 			console.error('       lens-tab diff --dom <snapshot-a.json> <snapshot-b.json>')
+			console.error('Next: lens-tab help diff (or lens-tab diff <image-a> <image-b>)')
 			process.exit(1)
 		}
 		commandPayload.pathA = path.resolve(operands[1])
@@ -1549,6 +1552,7 @@ if (tool === 'diff') {
 			commandPayload.height = parseInt(switches.height, 10)
 			if (!commandPayload.width || !commandPayload.height) {
 				console.error('Raw mode requires --width and --height (pixel dimensions)')
+				console.error('Next: add --width <n> --height <n> to lens-tab diff --raw')
 				process.exit(1)
 			}
 		}
@@ -1563,6 +1567,7 @@ if (tool === 'bisect') {
 		console.error(
 			"Usage: lens-tab bisect <url> --good <commit> --bad <commit> [--threshold 5] [--setup 'npm run build']",
 		)
+		console.error('Next: lens-tab bisect <url> --good <commit> --bad <commit>')
 		process.exit(1)
 	}
 	commandPayload.url = initialOperand
@@ -1574,6 +1579,7 @@ if (tool === 'select' && operands.length > 2) {
 } else if (tool === 'select' && operands.length === 2) {
 	console.error('Error: select requires at least one value')
 	console.error('Usage: lens-tab select <selector> <value...>')
+	console.error('Next: lens-tab select <selector> <value...>')
 	process.exit(1)
 }
 if (commandPayload.into && !commandPayload.selector) {
@@ -1584,15 +1590,18 @@ if (tool === 'dropdown.choose') {
 	const target = commandPayload.label || commandPayload.selector || commandPayload.target
 	if (!target) {
 		console.error('Error: label-or-selector argument required')
+		console.error('Next: lens-tab dropdown.choose <label> <value> (or lens-tab page.inspect for refs)')
 		process.exit(1)
 	}
 	if (!commandPayload.value) {
 		console.error('Error: value argument required')
+		console.error('Next: lens-tab dropdown.choose <label> <value>')
 		process.exit(1)
 	}
 }
 if (tool === 'form.fill' && commandPayload.data === undefined) {
 	console.error('Error: --data argument required')
+	console.error("Next: lens-tab form.fill --data '<json>' (or lens-tab page.inspect for refs)")
 	process.exit(1)
 }
 const browserScope = {}
@@ -1606,6 +1615,7 @@ if (commandPayload['tab-id'] !== undefined) {
 	const tid = parseInt(commandPayload['tab-id'], 10)
 	if (isNaN(tid)) {
 		console.error('Error: --tab-id must be a number')
+		console.error('Next: pass a numeric --tab-id <n> (see: lens-tab tab.list)')
 		process.exit(1)
 	}
 	browserScope.tabId = tid
@@ -1615,6 +1625,7 @@ if (commandPayload['window-id'] !== undefined) {
 	const wid = parseInt(commandPayload['window-id'], 10)
 	if (isNaN(wid)) {
 		console.error('Error: --window-id must be a number')
+		console.error('Next: pass a numeric --window-id <n> (see: lens-tab window.list)')
 		process.exit(1)
 	}
 	browserScope.windowId = wid
@@ -1653,6 +1664,7 @@ if (tool === 'diff' && outputPath) {
 if (tool === 'screenshot' && outputPath) {
 	if (typeof outputPath !== 'string') {
 		console.error('Error: --output requires a file path')
+		console.error('Next: lens-tab screenshot <ref> --output <path.png>')
 		process.exit(1)
 	}
 	commandPayload.savePath = outputPath
@@ -1674,12 +1686,14 @@ if (methodFlag === 'js') {
 	if (tool === 'type') {
 		if (!commandPayload.selector) {
 			console.error('Error: --selector or --into required for type with --method js')
+			console.error("Next: add --selector '<css>' (or lens-tab page.inspect for refs)")
 			process.exit(1)
 		}
 		finalTool = 'form.smart'
 	} else if (tool === 'click') {
 		if (!commandPayload.selector) {
 			console.error('Error: --selector required for click with --method js')
+			console.error("Next: add --selector '<css>' (or lens-tab page.inspect for refs)")
 			process.exit(1)
 		}
 		commandPayload.code = `document.querySelector(${JSON.stringify(commandPayload.selector)})?.click()`
@@ -1721,6 +1735,7 @@ if (streamMode && (tool === 'console' || tool === 'network')) {
 		connectionTimeout = setTimeout(() => {
 			if (!receivedData) {
 				console.error('Error: Stream connection timeout (10s) - no data received')
+				console.error('Next: check the tab with lens-tab tab.list (or lens-tab headless.start), then retry')
 				sock.destroy()
 				process.exit(1)
 			}
@@ -1744,11 +1759,13 @@ if (streamMode && (tool === 'console' || tool === 'network')) {
 				const msg = JSON.parse(line)
 				if (msg.error) {
 					console.error('Error:', msg.error)
+					writeHint(process.stderr, errorHint(tool, String(msg.error)))
 					sock.end()
 					process.exit(1)
 				}
 				if (msg.type === 'lens.socket.extensionDisconnected') {
 					console.error(msg.message)
+					writeHint(process.stderr, errorHint(tool, 'extension disconnected'))
 					sock.end()
 					process.exit(1)
 				}
@@ -1782,6 +1799,7 @@ if (streamMode && (tool === 'console' || tool === 'network')) {
 		} else {
 			console.error('Error:', e.message)
 		}
+		writeHint(process.stderr, errorHint(tool, e.code === 'ENOENT' ? 'socket not found' : e.message))
 		process.exit(1)
 	})
 	process.on('SIGINT', () => {
