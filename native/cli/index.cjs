@@ -17,6 +17,7 @@ const { loadConfig, getFeedbackReminderPolicy } = require('../config/index.cjs')
 const traceFormat = require('../network/trace-format.cjs')
 const networkJournal = require('../network/journal.cjs')
 const { runTopLevelDispatch } = require('../commands/top-level-dispatch.cjs')
+const { successHint, errorHint, writeHint } = require('../commands/feedback-hints.cjs')
 const { isMetaCommand, runMetaCommand } = require('../commands/meta/index.cjs')
 const { shouldAutoInspectTool } = require('../runtime/auto-inspect-policy.cjs')
 const {
@@ -1884,6 +1885,7 @@ const requestTimeout = LONG_RUNNING_TOOLS.includes(tool) ? 300000 : 30000
 const timeout = setTimeout(() => {
 	const durationMs = Date.now() - commandStartTime
 	console.error(`Error: Request timed out (${requestTimeout / 1000}s)`)
+	writeHint(process.stderr, errorHint(tool, 'timeout'))
 	emitFrictionHint({ command: tool, exitCode: 1, durationMs, stderrRef: process.stderr })
 	socket.destroy()
 	process.exit(1)
@@ -1900,6 +1902,7 @@ socket.on('data', (data) => {
 			if (msg.type === 'lens.socket.extensionDisconnected') {
 				clearTimeout(timeout)
 				console.error(msg.message)
+				writeHint(process.stderr, errorHint(tool, 'extension disconnected'))
 				emitFrictionHint({ command: tool, exitCode: 1, stderrRef: process.stderr })
 				socket.end()
 				process.exit(1)
@@ -1960,6 +1963,7 @@ async function handleResponse(response) {
 			process.exit(0)
 		}
 		console.error('Error:', errContent)
+		writeHint(process.stderr, errorHint(tool, errContent))
 		emitFrictionHint({ command: tool, exitCode: 1, durationMs, stderrRef: process.stderr })
 		if (autoCapture) {
 			await performAutoCapture()
@@ -1976,6 +1980,7 @@ async function handleResponse(response) {
 	}
 	if (wantJson) {
 		console.log(JSON.stringify(data, null, 2))
+		writeHint(process.stderr, successHint(tool, data, commandPayload))
 		socket.end()
 		process.exit(0)
 	}
@@ -1988,6 +1993,7 @@ async function handleResponse(response) {
 			const reset = '\x1b[0m'
 			console.log(`${color}${status}${reset} — SSIM ${ssim.toFixed(4)} (1.0 = identical)`)
 			console.log(`Heatmap saved to ${data.path} (${data.width}x${data.height})`)
+			writeHint(process.stderr, 'Next: open the heatmap image, or verify with lens-tab page.inspect')
 			process.exit(ssim >= 0.9999 || passed ? 0 : 1)
 		} else {
 			const pct = data.mismatch ?? 0
@@ -1998,6 +2004,7 @@ async function handleResponse(response) {
 				`${color}${status}${reset} — ${pct}% mismatch (${data.mismatchPixels || 0}/${data.totalPixels || 0} pixels)`,
 			)
 			console.log(`Diff saved to ${data.path} (${data.width}x${data.height})`)
+			writeHint(process.stderr, 'Next: open the diff image, or verify with lens-tab page.inspect')
 			process.exit(pct === 0 || data.passed ? 0 : 1)
 		}
 	} else if (tool === 'dom-diff' && data?.changes) {
@@ -2028,6 +2035,7 @@ async function handleResponse(response) {
 				console.log(`  ... and ${data.changes.length - 30} more`)
 			}
 		}
+		writeHint(process.stderr, total === 0 ? 'Next: lens-tab screenshot (visual check)' : 'Next: lens-tab page.inspect (verify the changed nodes)')
 		process.exit(total > 0 ? 1 : 0)
 	} else if (tool === 'screenshot' && data?.base64 && (outputPath || commandPayload.savePath)) {
 		const saveTo = outputPath || commandPayload.savePath
@@ -2220,6 +2228,7 @@ async function handleResponse(response) {
 			process.exit(0)
 		}
 		console.error('Error:', data.error)
+		writeHint(process.stderr, errorHint(tool, data.error))
 		if (autoCapture) {
 			await performAutoCapture()
 		}
@@ -2228,6 +2237,7 @@ async function handleResponse(response) {
 	} else {
 		console.log(JSON.stringify(data, null, 2))
 	}
+	writeHint(process.stderr, successHint(tool, data, commandPayload))
 	const durationMs = Date.now() - commandStartTime
 	emitFrictionHint({ command: tool, exitCode: 0, durationMs, stderrRef: process.stderr })
 	socket.end()

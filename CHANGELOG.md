@@ -3,6 +3,12 @@
 Notable changes to Lens are recorded here.
 
 
+## [1.0.3] - 2026-12-27
+
+### Changed
+
+- CLI commands now print next-step and error-recovery hints on stderr.
+
 ## [1.0.2] - 2026-12-23
 
 ### Changed
