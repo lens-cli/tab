@@ -4,25 +4,36 @@ const HEARTBEAT_FALLBACK = 10;
 const app = document.getElementById("app");
 if (app) {
   app.innerHTML = `
-    <header>
-      <h1>Lens Tab settings</h1>
-      <span class="muted">v${chrome.runtime.getManifest().version}</span>
+    <header class="head">
+      <div class="head-left">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="2.6" fill="currentColor"/></svg>
+        <h1>lens tab settings</h1>
+      </div>
+      <span class="version">v${chrome.runtime.getManifest().version}</span>
     </header>
-    <section>
-      <label class="row">
-        <input type="checkbox" id="debug-mode" />
-        <span>Debug logging</span>
-      </label>
-      <p class="muted">Writes detailed messages to the extension console.</p>
-    </section>
-    <section>
-      <label class="row">
-        <span>Heartbeat interval</span>
-        <input type="number" id="heartbeat-interval" min="${HEARTBEAT_MIN}" max="${HEARTBEAT_MAX}" />
-        <span class="muted">seconds</span>
-      </label>
-      <p class="muted">How often the indicator checks whether Lens Tab is still running (${HEARTBEAT_MIN} to ${HEARTBEAT_MAX}).</p>
-    </section>
+    <main>
+      <section class="card">
+        <label class="row" for="debug-mode">
+          <span class="row-main">
+            <strong>debug logging</strong>
+            <span class="muted">writes detailed messages to the extension console.</span>
+          </span>
+          <input type="checkbox" id="debug-mode" />
+        </label>
+      </section>
+      <section class="card">
+        <div class="row">
+          <span class="row-main">
+            <label for="heartbeat-interval"><strong>heartbeat interval</strong></label>
+            <span class="muted">how often the indicator checks whether lens tab is still running (${HEARTBEAT_MIN} to ${HEARTBEAT_MAX}).</span>
+          </span>
+          <label class="field" for="heartbeat-interval">
+            <input type="number" id="heartbeat-interval" min="${HEARTBEAT_MIN}" max="${HEARTBEAT_MAX}" />
+            <span>seconds</span>
+          </label>
+        </div>
+      </section>
+    </main>
   `;
   bindDebugMode();
   bindHeartbeat();
